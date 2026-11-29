@@ -1,3 +1,5 @@
+- Tier: core
+
 - ***The One Template***
 	- Solves: "generate all / list every way" problems — walk the state tree and record the leaves
 	- Backtracking == DFS over a STATE TREE

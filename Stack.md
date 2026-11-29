@@ -1,3 +1,5 @@
+- Tier: advanced
+
 - ***The One Idea***
 	- Solves: "the latest thing still open" problems — nesting, undo, a running minimum
 	- A stack is LIFO: the last thing in is the first thing out

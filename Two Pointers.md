@@ -1,3 +1,5 @@
+- Tier: core
+
 - ***The One Idea***
 	- Solves: pair / partition / window problems in ONE pass, O(n) instead of O(n²)
 	- Brute force: try every pair → O(n²)

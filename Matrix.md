@@ -1,3 +1,5 @@
+- Tier: advanced
+
 - Matrix problems reduce to row and column scans plus index arithmetic.
 
 - ***Sparse Matrix Multiplication***

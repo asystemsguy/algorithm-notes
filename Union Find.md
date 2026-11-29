@@ -1,3 +1,5 @@
+- Tier: advanced
+
 - ***The One Template***
 	- Every pattern in this note uses the same skeleton
 	- A group = a tree of nodes, stored in one flat array

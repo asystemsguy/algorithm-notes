@@ -1,6 +1,6 @@
 # Algorithm Patterns
 
-Study notes for coding-interview patterns, organized one note per AlgoMonster core-pattern section.
+Study notes for coding-interview patterns, organized one note per AlgoMonster section and split into **core** and **advanced** tiers.
 
 Each problem block follows the same six-part format:
 
@@ -15,7 +15,9 @@ Each problem block follows the same six-part format:
 
 Concept sections around the blocks cover recognition triggers, gotchas, a quick-reference table, and the invariants that never change.
 
-## Notes
+**Tiers.** Core = the patterns AlgoMonster's own stats put at the top of interview frequency (its Core Patterns course, plus sorting as a foundation). Advanced = its Advanced Data Structures and Miscellaneous buckets — lower frequency, higher setup cost.
+
+## Core patterns
 
 | Note | Covers |
 | --- | --- |
@@ -25,11 +27,16 @@ Concept sections around the blocks cover recognition triggers, gotchas, a quick-
 | Prefix Sums | prefix array, subarray sum = k, range-sum queries, product except self |
 | Depth First Search | tree recursion, carry-down vs return-up, BST operations, reconstruct, serialize, LCA |
 | Breadth First Search | level order, zigzag, right side view, min depth, graph/grid BFS |
-| Tree Traversal Without Recursion | iterative inorder / preorder / postorder, closest BST values II |
-| Graph | shortest path, clone, matrix-as-graph, implicit graphs, topological sort (unique order, parallel tasks), Dijkstra |
 | Backtracking | state-space template, pruning, extra state, aggregation, memoization, dedup, subsets |
+| Graph | shortest path, clone, matrix-as-graph, implicit graphs, topological sort (unique order, parallel tasks), Dijkstra |
 | Heap | bounded top-k heap, k-way merge, two heaps, heap mechanics |
 | Dynamic Programming Patterns | warmup, constant transition, grid, dual-sequence, knapsack, interval, tree, topological, bitmask |
+| Sorting | merge sort, quick sort, custom comparators |
+
+## Advanced patterns
+
+| Note | Covers |
+| --- | --- |
 | Union Find | find/union, path compression + rank, components, islands, accounts, reverse union find |
 | Trie | insert/search, prefix count, autocomplete, wildcard search, word search II |
 | Segment Tree | build / query / update, range max |
@@ -37,11 +44,11 @@ Concept sections around the blocks cover recognition triggers, gotchas, a quick-
 | Intervals | merge, insert, meeting rooms, removals, arrows, partition labels |
 | Monotonic Stack | next greater, daily temperatures, window maximum, largest rectangle |
 | Stack | min stack, basic calculator |
+| Tree Traversal Without Recursion | iterative inorder / preorder / postorder, closest BST values II |
 | Divide and Conquer | skyline, count of smaller numbers after self |
 | Line Sweep | event sweep, rectangle union area |
 | Math | sieve of Eratosthenes, nth prime |
 | Matrix | sparse multiplication, row compression |
-| Sorting | merge sort, quick sort, custom comparators |
 | Greedy | gas station, jump games, assign cookies, earliest-end interval greedy |
 
 ## Reading

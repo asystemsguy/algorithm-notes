@@ -1,3 +1,5 @@
+- Tier: advanced
+
 - ***Segment Tree***
 	- Solves: range queries plus point updates on one mutable array, both O(log n)
 	- A binary tree of cached intervals:

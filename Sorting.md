@@ -1,3 +1,5 @@
+- Tier: core
+
 - Comparison sorting costs O(n log n); stability and the comparator shape decide which sort to use.
 
 - ***The One Template***

@@ -1,3 +1,5 @@
+- Tier: advanced
+
 - ***The Idea***
 	- Solves: problems that ask "how much / how many at once" over intervals or rectangles
 	- Turns a 2D problem into a series of 1D events along one axis

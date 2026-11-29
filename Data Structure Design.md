@@ -1,3 +1,5 @@
+- Tier: advanced
+
 - ***Data Structure Design***
 	- Solves: `get` / `put` / `insert` at a target cost by pairing two structures
 	- No single structure covers every operation at O(1):

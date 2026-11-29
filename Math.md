@@ -1,3 +1,5 @@
+- Tier: advanced
+
 - ***The One Idea***
 	- Solves: "count primes", "n-th prime", "is it prime" — small number-theory primitives that ride along inside bigger problems
 	- Two tools cover almost every interview case:

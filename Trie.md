@@ -1,3 +1,5 @@
+- Tier: advanced
+
 - ***The One Template***
 	- Every pattern in this note uses the same skeleton
 	- A node is always: `children` map + `end` flag

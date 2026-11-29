@@ -1,3 +1,5 @@
+- Tier: core
+
 - ***The One Template***
 	- Every pattern in this note uses the same skeleton
 	- AlgoMonster's trick: think like a node

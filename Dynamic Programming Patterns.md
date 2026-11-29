@@ -1,3 +1,5 @@
+- Tier: core
+
 - ***The One Template***
 	- Every DP problem is the same 3 moves:
 		- define the state → parameters that fully identify a subproblem

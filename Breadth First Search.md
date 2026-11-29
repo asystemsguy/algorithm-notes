@@ -1,3 +1,5 @@
+- Tier: core
+
 - ***The One Template***
 	- BFS: visit every node of one level before starting the next
 	- Every pattern in this note uses the same skeleton

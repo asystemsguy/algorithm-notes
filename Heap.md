@@ -1,3 +1,5 @@
+- Tier: core
+
 - ***The One Template***
 	- Every top-k pattern in this note uses the same skeleton
 	- A bounded heap: keep only the k best so far

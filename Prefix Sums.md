@@ -1,3 +1,5 @@
+- Tier: core
+
 - ***The One Template***
 	- Solves: many range-sum queries; subarray sums with negatives
 	- Build once, then every range sum is one subtraction

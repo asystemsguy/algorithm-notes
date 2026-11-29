@@ -1,3 +1,5 @@
+- Tier: advanced
+
 - ***The One Idea***
 	- Solves: traversals that must not recurse — deep trees, early exit, pause and resume
 	- Recursion already IS a stack

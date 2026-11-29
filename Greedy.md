@@ -1,3 +1,5 @@
+- Tier: advanced
+
 - ***The One Idea***
 	- At each step, take the locally best choice — and NEVER revisit it
 		- no take-backs, no re-planning, usually a single pass

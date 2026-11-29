@@ -1,3 +1,5 @@
+- Tier: core
+
 - ***The One Template***
 	- Solves: the first (or last) index where a monotone test flips — F F F T T T
 	- Every pattern in this note uses the same skeleton

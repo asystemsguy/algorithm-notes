@@ -1,3 +1,5 @@
+- Tier: core
+
 - ***The One Template***
 	- Solves: best CONTIGUOUS subarray / substring under a rule
 	- The window is the stretch between `left` and `right`

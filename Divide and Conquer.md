@@ -1,3 +1,5 @@
+- Tier: advanced
+
 - ***The Idea***
 	- Solves: problems whose whole answer is built from two correct answers on half the input
 	- Split the input in half → solve each half the same way → combine the two answers
