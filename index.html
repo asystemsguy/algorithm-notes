@@ -17,14 +17,28 @@
     .markdown-section td, .markdown-section th, .markdown-section tr { border-color: #555; }
     .markdown-section tr:nth-child(2n) { background-color: #333; }
     .markdown-section th { background-color: #2b2b2b; }
-    .sidebar-nav > ul > li:has(> ul) { margin-top: 10px; }
-    .sidebar-nav strong {
-      display: block;
-      margin: 18px 0 6px;
+    .sidebar-nav > ul > li:has(> ul) {
       color: #9aa7bf;
       font-size: 11px;
       letter-spacing: .09em;
       text-transform: uppercase;
+      font-weight: 700;
+      margin: 20px 0 4px;
+    }
+    .sidebar-nav > ul > li:has(> ul) a {
+      color: #c8c8c8;
+      font-size: 14px;
+      letter-spacing: 0;
+      text-transform: none;
+      font-weight: 400;
+    }
+    .sidebar-nav strong {
+      display: block;
+      margin: 0 0 2px;
+      color: inherit;
+      font-size: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
     }
   </style>
 </head>
