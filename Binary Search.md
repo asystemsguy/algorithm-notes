@@ -297,6 +297,86 @@
 		```
 	- Still O(log n)
 
+- ***Peak of Mountain Array*** - implicitly sorted: rising, then falling
+	- Solves: find the top of a bitonic array (LC 852, AlgoMonster Peak of Mountain Array)
+	- Problem: given a mountain array — strictly rising to a single peak, then strictly falling — return the peak's index.
+	- Sample: `[1, 2, 3, 1]` → index 2 ✅.
+	- Code:
+		```python
+		def peak_index(arr):
+		    left, right = 0, len(arr) - 1
+		    res = -1
+		    while left <= right:
+		        mid = (left + right) // 2
+		        if arr[mid] >= arr[mid + 1]:    # TRUE → mid is the peak or right of it
+		            res = mid                   # save it
+		            right = mid - 1             # peak may be further left
+		        else:                           # still climbing
+		            left = mid + 1              # peak is strictly right
+		    return res
+		```
+	- Why: `arr[mid] < arr[mid + 1]` is T T T F F F — climbing before the peak, falling after — so it is a boundary search.
+	- How:
+		- compare `arr[mid]` with its RIGHT neighbour, not with a target.
+		- climbing → mid cannot be the peak → discard it, `left = mid + 1`.
+		- falling or equal → save mid, `right = mid - 1` (the peak is mid or to its left).
+		- `arr[mid + 1]` is safe: a valid mountain never peaks at the last index.
+		- the first index where the climb test turns FALSE is the peak — move left on TRUE, exactly like first-occurrence.
+	- Trace:
+		```text
+		[1,2,3,1]
+		├─ [0,3] mid 1 (2): 2 < 3 → climbing → left 2
+		├─ [2,3] mid 2 (3): 3 ≥ 1 → res 2, right 1
+		└─ left 2 > right 1 → 2 ✅
+		```
+
+- ***Newspapers*** - binary search on the ANSWER: split into k contiguous parts
+	- Solves: split an array into k contiguous parts minimizing the largest part (AlgoMonster Newspapers, LC 410)
+	- Problem: split the stack into at most `k` contiguous sections; return the smallest slowest-worker sum.
+	- Sample: `[7,2,5,10,8]`, `k = 2` → `18` — sections `[7,2,5]` = 14 and `[10,8]` = 18 ✅.
+	- Code:
+		```python
+		def newspapers_split(times, k):
+		    def parts_needed(cap):          # greedy: one worker reads until cap
+		        parts, cur = 1, 0
+		        for t in times:
+		            if cur + t > cap:       # this paper must start a new worker
+		                parts += 1
+		                cur = 0
+		            cur += t
+		        return parts
+
+		    left, right = max(times), sum(times)   # answer range, NOT indices
+		    res = -1
+		    while left <= right:
+		        mid = (left + right) // 2
+		        if parts_needed(mid) <= k:   # TRUE → mid works
+		            res = mid                # save it
+		            right = mid - 1          # but maybe a smaller cap works
+		        else:                        # FALSE → too small
+		            left = mid + 1           # need a bigger cap
+		    return res
+		```
+	- Why: the answer is a cap, not an index — small caps need too many workers, big caps work, so the flip happens once.
+	- How:
+		- answer range `[max(times), sum(times)]`.
+		- `left = max(times)`: no single paper can be split, so no cap below the largest works.
+		- `feasible(cap)` = greedy part count: keep filling a worker until the next paper would exceed `cap`.
+		- steps ≤ k → feasible → save, try smaller (`right = mid - 1`).
+		- steps > k → infeasible → bigger cap (`left = mid + 1`).
+		- greedy is optimal for a fixed cap: filling each worker as full as possible uses the fewest workers.
+		- `k >= len(times)` → `max(times)`; the same check answers it, no special case.
+	- Trace:
+		```text
+		times [7,2,5,10,8], k 2, range [10, 32]
+		├─ mid 21 → parts 2 ✅ → res 21, right 20
+		├─ [10,20] mid 15 → 7 9 14 | 10 | 8 → parts 3 ✗ → left 16
+		├─ [16,20] mid 18 → 7 9 14 | 10 8 → parts 2 ✅ → res 18, right 17
+		├─ [16,17] mid 16 → 7 9 14 | 10 | 8 → parts 3 ✗ → left 17
+		├─ [17,17] mid 17 → 7 9 14 | 10 | 8 → parts 3 ✗ → left 18
+		└─ left 18 > right 17 → 18 ✅
+		```
+
 - ***When to reach for binary search***
 	- "Sorted" + O(log n) → boundary search on the array
 	- "Minimum speed / capacity / time to satisfy X" → answer space
@@ -331,6 +411,8 @@
 | Boundary search | `feasible(mid)` | save mid, right = mid - 1 | res |
 | Rotated find min | `arr[mid] <= arr[-1]` | save mid, right = mid - 1 | res |
 | Rotated search | sorted-half test | return mid | mid |
+| Peak of mountain | `arr[mid] >= arr[mid + 1]` | save mid, right = mid - 1 | res |
+| Split into k parts | `parts_needed(mid) <= k` | save mid, right = mid - 1 | res |
 
 - Invariants that never change:
 	- loop is always `while left <= right`

@@ -19,18 +19,29 @@ Concept sections around the blocks cover recognition triggers, gotchas, a quick-
 
 | Note | Covers |
 | --- | --- |
-| Binary Search | vanilla, first/last occurrence, boundary search, rotated min/target, real-valued, exponential |
-| Two Pointers | same direction, opposite direction, sliding window, prefix sums, cycle finding |
+| Binary Search | vanilla, first/last occurrence, boundary search, rotated min/target, real-valued, exponential, peak of mountain, newspapers (split-minimax) |
+| Two Pointers | same direction, opposite direction, two sorted arrays (teleporter), cycle finding |
+| Sliding Window | fixed size, longest, shortest, anagrams, consecutive cards, minimum window substring |
+| Prefix Sums | prefix array, subarray sum = k, range-sum queries, product except self |
 | Depth First Search | tree recursion, carry-down vs return-up, BST operations, reconstruct, serialize, LCA |
 | Breadth First Search | level order, zigzag, right side view, min depth, graph/grid BFS |
-| Graph | shortest path, clone, matrix-as-graph, implicit graphs, topological sort, Dijkstra |
-| Backtracking | the state-space template, pruning, extra state, aggregation, memoization, dedup, subsets |
+| Tree Traversal Without Recursion | iterative inorder / preorder / postorder, closest BST values II |
+| Graph | shortest path, clone, matrix-as-graph, implicit graphs, topological sort (unique order, parallel tasks), Dijkstra |
+| Backtracking | state-space template, pruning, extra state, aggregation, memoization, dedup, subsets |
 | Heap | bounded top-k heap, k-way merge, two heaps, heap mechanics |
 | Dynamic Programming Patterns | warmup, constant transition, grid, dual-sequence, knapsack, interval, tree, topological, bitmask |
 | Union Find | find/union, path compression + rank, components, islands, accounts, reverse union find |
 | Trie | insert/search, prefix count, autocomplete, wildcard search, word search II |
+| Segment Tree | build / query / update, range max |
+| Data Structure Design | LRU cache (hashmap + doubly linked list) |
 | Intervals | merge, insert, meeting rooms, removals, arrows, partition labels |
 | Monotonic Stack | next greater, daily temperatures, window maximum, largest rectangle |
+| Stack | min stack, basic calculator |
+| Divide and Conquer | skyline, count of smaller numbers after self |
+| Line Sweep | event sweep, rectangle union area |
+| Math | sieve of Eratosthenes, nth prime |
+| Matrix | sparse multiplication, row compression |
+| Sorting | merge sort, quick sort, custom comparators |
 | Greedy | gas station, jump games, assign cookies, earliest-end interval greedy |
 
 ## Reading
@@ -41,4 +52,4 @@ Concept sections around the blocks cover recognition triggers, gotchas, a quick-
 
 ## Coverage
 
-Covers AlgoMonster's core-pattern sections (plus arithmetic essentials each note needs). Not covered: company OA lists, segment trees, and the rare "academic" algorithms AlgoMonster itself flags as near-zero interview ROI.
+Covers AlgoMonster's core-pattern sections plus the advanced data structures (union-find, trie, segment tree, LRU) and the miscellaneous pattern sections (intervals, stacks, divide & conquer, line sweep, math, matrix, sorting, greedy). Excludes company OA lists, speedruns, and the "academic" algorithms AlgoMonster itself flags as near-zero interview ROI (minimum spanning tree, Bellman-Ford).

@@ -451,6 +451,7 @@
 		- a neighbor drops to 0 → enqueue it.
 		- queue empties before all nodes are out → a cycle → impossible.
 		- the order is NOT unique → any valid order passes.
+		- want the UNIQUE order → one extra check, see Reconstructing Sequence.
 	- Trace: edges `4→2, 5→2, 2→1`:
 		```text
 		in-degrees: 4→0, 5→0, 2→2, 1→1
@@ -460,6 +461,88 @@
 		pop 2 → order [4,5,2]   → 1 drops to 0 → enqueue 1
 		pop 1 → order [4,5,2,1] ✅ all 4 nodes out
 		```
+	- Reconstructing sequence (LC 444):
+		- Problem: given `original` over `1..n` and a list of its subsequences, decide whether the rebuild is unique.
+		- Sample: `original = [1, 2, 3]`, seqs `[[1, 2], [1, 3]]` → `false` ✅.
+		- Code:
+			```python
+			    def sequence_reconstruction(original, seqs):
+			        n = len(original)
+			        adj = {i: set() for i in range(1, n + 1)}
+			        indegree = {i: 0 for i in range(1, n + 1)}
+			        for seq in seqs:
+			            if any(v not in adj for v in seq):
+			                return False                # a number outside 1..n
+			            for a, b in zip(seq, seq[1:]):
+			                if b not in adj[a]:         # one edge per pair
+			                    adj[a].add(b)
+			                    indegree[b] += 1
+			        queue = deque(i for i in range(1, n + 1) if indegree[i] == 0)
+			        order = []
+			        while queue:
+			            if len(queue) > 1:              # two free nodes → two orders
+			                return False
+			            node = queue.popleft()
+			            order.append(node)
+			            for nxt in adj[node]:
+			                indegree[nxt] -= 1
+			                if indegree[nxt] == 0:
+			                    queue.append(nxt)
+			        return order == original            # unique AND in the right order
+			```
+		- Why: each adjacent pair is an "X before Y" edge → the rebuild is a topo order; UNIQUE needs a queue that never branches.
+		- How:
+			- build one edge per adjacent pair; the `set` kills repeated pairs that would double-count in-degree.
+			- reject any number outside `1..n` before building anything.
+			- uniqueness test: more than one node in the queue → the next pick is free → two or more valid orders.
+			- a number that appears in no subsequence keeps in-degree 0 → it surfaces in the queue early → the same test catches it.
+			- Kahn's algorithm unchanged, plus that one check — see the template above.
+		- Trace — `original = [1, 2, 3]`, seqs `[[1, 2], [1, 3]]`:
+			```text
+			edges 1→2, 1→3       in-degrees 1:0  2:1  3:1
+			queue [1] → pop 1 → order [1] → 2 and 3 both drop to 0
+			queue [2, 3]         ← two ready nodes ⇒ the next pick is free
+			return false ✅      ([1,2,3] and [1,3,2] both reconstruct the seqs)
+			```
+	- Task scheduling 2 (parallel, with durations):
+		- Problem: given tasks, durations and `[a, b]` requirements, return the minimum total time with unlimited parallelism.
+		- Sample: tasks `a b c d`, times `[1, 1, 2, 1]`, reqs `a→b, c→b, b→d` → `4` ✅.
+		- Code:
+			```python
+			    def min_time(tasks, times, requirements):
+			        adj = defaultdict(list)
+			        indegree = {t: 0 for t in tasks}
+			        duration = dict(zip(tasks, times))
+			        for a, b in requirements:
+			            adj[a].append(b)
+			            indegree[b] += 1
+			        finish = {t: 0 for t in tasks}       # earliest end time
+			        queue = deque(t for t in tasks if indegree[t] == 0)
+			        while queue:
+			            t = queue.popleft()
+			            finish[t] += duration[t]         # start after every parent ended
+			            for nxt in adj[t]:
+			                finish[nxt] = max(finish[nxt], finish[t])   # wait for the slowest parent
+			                indegree[nxt] -= 1
+			                if indegree[nxt] == 0:
+			                    queue.append(nxt)
+			        return max(finish.values())
+			```
+		- Why: with unlimited parallelism the answer is the longest dependency CHAIN — every task starts when its last parent ends.
+		- How:
+			- `finish[t]` = the max end time over its parents = its earliest possible start.
+			- a node is popped only at in-degree 0 → every parent already contributed → add its own duration.
+			- `max` on the way in: a node waits for its SLOWEST parent, not for its first.
+			- the answer is `max(finish.values())`, not the last node popped — the last pop need not end the longest chain.
+			- topo sort + a longest-path DP; no heap, because no capacity limit exists.
+		- Trace — `a 1, c 2, b 1, d 1`, deps `a→b, c→b, b→d`:
+			```text
+			in-degrees a 0, c 0, b 2, d 1
+			pop a → finish a = 1 → b waits to 1
+			pop c → finish c = 2 → b waits to 2 → in-degree 0 → enqueue b
+			pop b → finish b = 2 + 1 = 3 → d waits to 3
+			pop d → finish d = 3 + 1 = 4 ✅ longest chain c → b → d = 2 + 1 + 1
+			```
 	- Course schedule (LC 207 / 210):
 		- Problem: given a course count and prerequisite pairs, decide whether all courses can be finished.
 			- LC 210 returns the order itself
@@ -576,6 +659,8 @@
 | Open the lock | implicit 4-digit states | moves = edges, deadends blocked | LC 752 |
 | Sliding puzzle | implicit board states | board layout = one vertex | LC 773 |
 | Topological sort | directed list + indegrees | enqueue only indegree-0 | LC 207, LC 210 |
+| Unique topo order | directed list + indegrees | queue must never hold 2 nodes | LC 444 |
+| Parallel task time | directed list + durations | finish = duration + max(parent) | Task Scheduling 2 |
 | Alien dictionary | directed list + indegrees | first differing letters = edges | LC 269 |
 | Dijkstra | weighted list + heap | min-heap replaces the queue | LC 743 |
 
@@ -586,3 +671,4 @@
 	- undirected edge → add it BOTH ways
 	- first BFS arrival = fewest edges (lowest cost with a heap)
 	- topo: enqueue only indegree-0; short output = a cycle
+	- topo order is unique ⇔ the queue never holds more than one node

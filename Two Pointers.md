@@ -8,8 +8,8 @@
 	- Five shapes of the same idea:
 		- same direction → one scans, one keeps the boundary
 		- opposite direction → converge from both ends
-		- sliding window → a stretch that grows and shrinks
-		- prefix sums → i, j over a precomputed array
+		- sliding window → separate note: [[Sliding Window]]
+		- prefix sums → separate note: [[Prefix Sums]]
 		- fast/slow → two speeds, meet = cycle
 	- Cost: O(n) time, O(1) extra space (besides window state)
 
@@ -150,136 +150,13 @@
 			i 3 (0):  need 0  → no pair
 			```
 
-- ***Sliding Window*** - same direction + a stretch between
+- ***Sliding Window*** - separate note
 	- Solves: best CONTIGUOUS subarray / substring under a rule
-	- right only grows, left only shrinks → each element enters and leaves once → O(n)
-	- Window [left..right] holds a running state: sum, char set, counts
-	- Size = right - left + 1
-	- Fixed size k — max sum of each window:
-		- Problem: given an array and k, return the maximum sum of any k consecutive elements.
-		- Sample: `[1,2,3,4]`, k = 2 → `7` ✅.
-		- Code:
-			```python
-			window = sum(arr[:k])
-			best = window
-			for right in range(k, len(arr)):
-			    window += arr[right] - arr[right - k]   # add new, drop old
-			    best = max(best, window)
-			```
-		- Why: consecutive windows share k − 1 elements, so only the entering and leaving values change.
-		- How: seed with `arr[:k]`; each step adds `arr[right]` and drops `arr[right - k]`; keep the best.
-		- Trace — `[1,2,3,4]`, k = 2:
-			```text
-			seed [0..1] sum = 3, best = 3
-			right 2: +3 − 1 = 5, best = 5
-			right 3: +4 − 2 = 7, best = 7 ✅
-			```
-	- Longest valid (LC 3, longest substring without repeats):
-		- Problem: given a string, return the length of the longest substring without repeating characters.
-		- Sample: `"abcabcbb"` → `3` ✅.
-		- Code:
-			```python
-			seen = set()
-			left = best = 0
-			for right in range(len(s)):
-			    while s[right] in seen:     # rule broken → shrink
-			        seen.remove(s[left])
-			        left += 1
-			    seen.add(s[right])
-			    best = max(best, right - left + 1)
-			```
-		- Why: the window is always a valid substring, so the best valid one is seen as it grows.
-		- How: grow right every step; while INVALID → shrink left; record AFTER fixing the window.
-		- Trace — key steps for `"abcabcbb"`:
-			```text
-			right 2: window "abc"                  best 3
-			right 3: a repeats → drop s[0]         window "bca"  best 3
-			right 4: b repeats → drop s[1]         window "cab"  best 3
-			right 5: c repeats → drop s[2]         window "abc"  best 3
-			right 6: b repeats → drop s[3], s[4]   window "cb"   best 3
-			right 7: b repeats → drop s[5], s[6]   window "b"    best 3 ✅
-			```
-	- Shortest valid (LC 209, subarray sum ≥ target):
-		- Problem: given a positive array and a target, return the shortest subarray length with sum ≥ target.
-		- Sample: `target = 7`, `[2,3,1,2,4,3]` → `2` ✅.
-		- Code:
-			```python
-			total = 0
-			left = 0
-			best = float('inf')
-			for right in range(len(arr)):
-			    total += arr[right]
-			    while total >= target:      # still valid → try shorter
-			        best = min(best, right - left + 1)
-			        total -= arr[left]
-			        left += 1
-			```
-		- Why: once the window is valid, shrinking it can only improve the length.
-		- How: grow right every step; while VALID → record, then shrink.
-		- Trace — `target = 7`, `[2,3,1,2,4,3]`:
-			```text
-			right 3: total 8 ≥ 7 → best 4 → shrink → total 6
-			right 4: total 10 ≥ 7 → best 4 → shrink → total 7 → best 3 → shrink → total 6
-			right 5: total 9 ≥ 7 → best 3 → shrink → total 7 → best 2 ✅ → shrink → total 3
-			```
-	- Move rule summary:
-		- longest → shrink on INVALID
-		- shortest → shrink on VALID
-	- Works only when the rule is MONOTONE:
-		- positives → growing the window only raises the sum → clean
-		- a negative breaks that → window answers go wrong
-		- negatives → prefix sums (next section)
+	- Full treatment: [[Sliding Window]]
 
-- ***Prefix Sums*** - precompute once, every range sum is O(1)
+- ***Prefix Sums*** - separate note
 	- Solves: many range-sum queries; subarray sums with negatives
-	- Build the prefix array:
-		- Problem: given an array, precompute prefix sums so any range sum is O(1).
-		- Sample: `[1,2,3]` → `pre = [0,1,3,6]`; sum of `arr[0..1]` is `3` ✅.
-		- Code:
-			```python
-			pre = [0]
-			for x in arr:
-			    pre.append(pre[-1] + x)
-			# sum of arr[i..j]  ==  pre[j+1] - pre[i]
-			```
-		- Why: each range sum becomes one subtraction of two stored values.
-		- How: `pre[0] = 0`; append `pre[-1] + x` per element; `sum(arr[i..j]) = pre[j + 1] - pre[i]`.
-		- Trace — `[1,2,3]`:
-			```text
-			pre = [0]
-			x 1 → [0,1]
-			x 2 → [0,1,3]
-			x 3 → [0,1,3,6]
-			sum arr[0..1] = pre[2] - pre[0] = 3 - 0 = 3 ✅
-			```
-	- Two pointers i, j over `pre`, but each "move" is O(1) arithmetic
-	- Subarray sum == k (LC 560), negatives allowed:
-		- Problem: given an array that may contain negatives, count the subarrays whose sum equals k.
-		- Sample: `[1,1,1]`, k = 2 → `2` ✅.
-		- Code:
-			```python
-			count = {0: 1}
-			cur = res = 0
-			for x in arr:
-			    cur += x
-			    res += count.get(cur - k, 0)   # an earlier prefix completes the pair
-			    count[cur] = count.get(cur, 0) + 1
-			```
-		- Why: each subarray is a pair of prefixes, and a hashmap finds the earlier one in O(1).
-		- How:
-			- looks for a PAST prefix that completes the pair.
-			- same "pair up values" idea as two sum, but on prefix values.
-			- replaces the window when negatives break monotonicity.
-		- Trace — `[1,1,1]`, k = 2:
-			```text
-			x 1: cur 1 → need -1 → res 0; count {0:1, 1:1}
-			x 1: cur 2 → need  0 → res 1 ✅; count {0:1, 1:1, 2:1}
-			x 1: cur 3 → need  1 → res 2 ✅
-			```
-	- Range sum query, immutable (LC 303): build once, answer each query in O(1)
-	- Product of array except self (LC 238):
-		- prefix products from the left, then a right-to-left pass
-		- same skeleton with × instead of +
+	- Full treatment: [[Prefix Sums]]
 
 - ***Cycle Finding*** - fast and slow pointers
 	- Solves: does a sequence loop back on itself? where does the loop start?
@@ -335,11 +212,61 @@
 	- Middle of a linked list (LC 876) reuses the same ×1/×2 loop:
 		- with a cycle → they meet; without → fast falls off, slow at the middle
 
+- ***Teleporter Arrays*** - two pointers over TWO sorted arrays
+	- Solves: walk two sorted sequences at once, switching (teleporting) where they share a value (LC 1537)
+	- Problem: given two sorted arrays, walk one left to right and switch arrays at any shared value; return the max summed score.
+	- Sample: `nums1 = [2,4,5,8,10]`, `nums2 = [4,6,8,9]` → `30` (`2,4,6,8,10`) ✅.
+	- Code:
+		```python
+		def max_score(nums1, nums2):
+		    i = j = 0
+		    seg1 = seg2 = 0            # sums of the current stretch in each array
+		    total = 0
+		    while i < len(nums1) and j < len(nums2):
+		        if nums1[i] < nums2[j]:
+		            seg1 += nums1[i]
+		            i += 1
+		        elif nums1[i] > nums2[j]:
+		            seg2 += nums2[j]
+		            j += 1
+		        else:                            # shared value = teleport point
+		            total += max(seg1, seg2) + nums1[i]   # value counted ONCE
+		            seg1 = seg2 = 0
+		            i += 1
+		            j += 1
+		    while i < len(nums1):
+		        seg1 += nums1[i]
+		        i += 1
+		    while j < len(nums2):
+		        seg2 += nums2[j]
+		        j += 1
+		    return (total + max(seg1, seg2)) % (10**9 + 7)
+		```
+	- Why: shared values are the only teleport points, so the max splits into independent segments.
+	- How:
+		- one pointer per array, both only move forward — a merge, not a converge.
+		- smaller value → add it to that array's segment sum and advance that pointer.
+		- equal value → the segment is closed: add `max(seg1, seg2)`, then the shared value ONCE, reset both sums.
+		- leftover tail → the longer array's remaining segment is added at the end.
+		- greedy is safe: between two teleport points the arrays share nothing, so the bigger side always wins.
+	- Trace:
+		```text
+		nums1 [2,4,5,8,10]   nums2 [4,6,8,9]
+		2 < 4    → seg1 2 (i 1)
+		4 == 4   → total 0 + max(2,0) + 4 = 6; segs 0; i 2, j 1
+		5 < 6    → seg1 5 (i 3)
+		8 > 6    → seg2 6 (j 2)
+		8 == 8   → total 6 + max(5,6) + 8 = 20; segs 0; i 4, j 3
+		10 > 9   → seg2 9 (j 4)
+		j done   → seg1 10
+		total 20 + max(10, 9) = 30 ✅
+		```
+
 - ***When to reach for two pointers***
 	- "sorted + find a pair with sum X" → opposite direction
 	- "in place, remove / keep only…" → same direction
-	- "longest / shortest contiguous sub…" → sliding window
-	- "subarray sums" + negatives → prefix sums + hashmap
+	- "longest / shortest contiguous sub…" → [[Sliding Window]]
+	- "subarray sums" + negatives → [[Prefix Sums]] + hashmap
 	- "does it loop?" → fast/slow
 	- "middle / k-th from end, one pass" → gap between two pointers
 	- Checklist:
@@ -351,10 +278,7 @@
 - ***Gotchas***
 	- Opposite direction on unsorted data → the elimination is a lie → wrong answer
 	- Moving both pointers in one step → skipped pairs
-	- Sliding window with negatives → rule not monotone → wrong answer
 	- Pairs → `while left < right` (left == right is not a pair)
-	- Window size → `right - left + 1`, forgetting the +1 undercounts
-	- Longest records after fixing, shortest records while valid → swapping them is a bug
 	- Sum overflow in Java/C → `arr[left] + arr[right]` can exceed int → long
 
 - ***Quick Reference Table***
@@ -363,9 +287,10 @@
 | --- | --- | --- | --- |
 | Same direction | slow = write, fast = read | everything before slow is done; fast always moves | LC 26, 27, 283 |
 | Opposite direction | left, right at the ends | answer (if any) sits between them; move the useless side | LC 15, 11, 125, 167 |
-| Sliding window | stretch left..right | grow right; shrink on the rule | LC 3, 209 |
-| Prefix sums | i, j over `pre` | pre[j+1] - pre[i] in O(1) | LC 303, 560 |
 | Fast/slow | slow ×1, fast ×2 | meet inside → cycle | LC 141, 142, 202 |
+| Two sorted arrays | i over `nums1`, j over `nums2` | advance the smaller; at a shared value take the better stretch | LC 1537 |
+
+- Sliding window and prefix sums have their own notes: [[Sliding Window]] and [[Prefix Sums]]
 
 - Invariants that never change:
 	- every pointer has one meaning — say it out loud first
