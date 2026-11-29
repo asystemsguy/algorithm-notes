@@ -1,5 +1,5 @@
 - [Home](README.md)
-- Core patterns
+- **Core patterns**
   - [Binary Search](Binary%20Search.md)
   - [Two Pointers](Two%20Pointers.md)
   - [Sliding Window](Sliding%20Window.md)
@@ -11,7 +11,7 @@
   - [Heap](Heap.md)
   - [Dynamic Programming Patterns](Dynamic%20Programming%20Patterns.md)
   - [Sorting](Sorting.md)
-- Advanced patterns
+- **Advanced patterns**
   - [Union Find](Union%20Find.md)
   - [Trie](Trie.md)
   - [Segment Tree](Segment%20Tree.md)
