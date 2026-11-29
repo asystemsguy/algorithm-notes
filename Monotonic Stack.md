@@ -1,4 +1,4 @@
-- Tier: advanced
+- Tier: core
 
 - ***The One Template***
 	- Every pattern in this note uses the same skeleton

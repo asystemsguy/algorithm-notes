@@ -31,6 +31,8 @@ Concept sections around the blocks cover recognition triggers, gotchas, a quick-
 | Graph | shortest path, clone, matrix-as-graph, implicit graphs, topological sort (unique order, parallel tasks), Dijkstra |
 | Heap | bounded top-k heap, k-way merge, two heaps, heap mechanics |
 | Dynamic Programming Patterns | warmup, constant transition, grid, dual-sequence, knapsack, interval, tree, topological, bitmask |
+| Intervals | merge, insert, meeting rooms, removals, arrows, partition labels |
+| Monotonic Stack | next greater, daily temperatures, window maximum, largest rectangle |
 | Sorting | merge sort, quick sort, custom comparators |
 
 ## Advanced patterns
@@ -41,8 +43,6 @@ Concept sections around the blocks cover recognition triggers, gotchas, a quick-
 | Trie | insert/search, prefix count, autocomplete, wildcard search, word search II |
 | Segment Tree | build / query / update, range max |
 | Data Structure Design | LRU cache (hashmap + doubly linked list) |
-| Intervals | merge, insert, meeting rooms, removals, arrows, partition labels |
-| Monotonic Stack | next greater, daily temperatures, window maximum, largest rectangle |
 | Stack | min stack, basic calculator |
 | Tree Traversal Without Recursion | iterative inorder / preorder / postorder, closest BST values II |
 | Divide and Conquer | skyline, count of smaller numbers after self |
