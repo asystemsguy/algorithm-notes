@@ -129,6 +129,7 @@
 			   └─ "cf" ✅
 			```
 		- Edge case: empty digits return `[]`, never `[""]`.
+	- Beyond phone: subsets, combinations, and permutations reuse this skeleton — each adds one rule (see Subsets, Additional States)
 
 - ***Pruning***
 	- Solves: kill a branch the moment it can't succeed (LC 131 palindrome partitioning)
@@ -483,6 +484,7 @@
 - ***Subsets***
 	- Solves: every node in the state tree IS a subset (LC 78)
 	- Pattern: combinations — the start-index family, taken for every k at once (the power set)
+	- Skeleton: the same DFS-with-states recursion; the added rule is `start` + record on every entry
 	- Problem: given distinct integers, return all possible subsets.
 	- Sample: `[1, 2]` → `[]`, `[1]`, `[1,2]`, `[2]` ✅.
 	- Code:
