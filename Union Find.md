@@ -289,14 +289,14 @@
 
 - ***Quick Reference Table***
 
-| Pattern | What you union / track | Classics |
-| --- | --- | --- |
-| Components count | nodes; count = n, minus one per successful union | LC 323 |
-| Islands | land cells; id = r * cols + c; union up/left | LC 200, LC 305 |
-| Component size | `size` at the root, updated on union | LC 952 |
-| Merge accounts | emails; all → first email; group by root | LC 721 |
-| Reverse (deletions) | rewind queries; union instead of delete | Umbristan, LC 803 |
-| Dict labels (unknown ids) | dict parent, `setdefault` on first sight | AlgoMonster DSU Intro |
+| Pattern | Easy to recollect | Key knob | Classics |
+| --- | --- | --- | --- |
+| Find + union | climb parents to the root, then link the two roots | parent array, merge winner | every problem |
+| Compress + rank | flatten on every find; hang the short tree low | rank or size, one per root | every union-find |
+| Count groups | start at n, drop one per successful union | node id: pair, or r * cols + c | LC 323, LC 200, LC 305 |
+| Group size | size lives at the root; winner absorbs loser | size at the root | LC 952 |
+| Rebuild groups | dict parent, union shared keys, group by root | key type: email or string | LC 721 |
+| Reverse time | apply all deletes first, then rewind as unions | query order | Umbristan, LC 803 |
 
 - Invariants that never change:
 	- every node starts as its own root

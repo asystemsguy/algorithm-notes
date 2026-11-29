@@ -118,11 +118,13 @@
 
 - ***Quick Reference Table***
 
-| Use | Structure | Query in O(1) | Classics |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| Static range sums | `pre` array | pre[j+1] - pre[i] | LC 303 |
-| Subarray sum = k | `pre` + hashmap | scan for cur - k | LC 560 |
-| Prefix products | two passes, no division | left × right | LC 238 |
+| Prefix array | leading 0; range = pre[j + 1] - pre[i] | what you accumulate | LC 303 |
+| Prefix + hashmap | running cur; a past prefix cur - k completes it | counts, and a `{0: 1}` seed | LC 560 |
+| Prefix + set | same lookup, but stop at the first past prefix | set instead of counters | LC 560 |
+| Prefix products | left pass, then right pass; no division | the combine op | LC 238 |
+| 2D prefix grid | four corners, inclusion–exclusion | two dimensions to correct | rectangle sums |
 
 - Invariants that never change:
 	- `pre[i]` = the sum of everything before index i

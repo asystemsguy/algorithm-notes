@@ -205,13 +205,13 @@
 
 - ***Quick Reference Table***
 
-| Pattern | The greedy rule | Classics |
-| --- | --- | --- |
-| Gas station | feasibility first, restart past any deficit | LC 134 |
-| Jump game | track farthest reach, fail on the gap | LC 55 |
-| Jump game II | count layers of reach = greedy BFS | LC 45 |
-| Sort + two pointers | smallest-fit pairing after sorting | LC 455 |
-| Intervals | earliest end first, keep-first, skip overlaps | LC 435, LC 452 |
+| Pattern | Easy to recollect | Key knob | Classics |
+| --- | --- | --- | --- |
+| Feasibility then restart | check totals, restart past any deficit | the restart point | LC 134 |
+| Farthest reach | track max reach, fail on a gap | `reach` | LC 55 |
+| Layer commit | jump when the layer ends, commit the farthest | `cur_end` vs `farthest` | LC 45 |
+| Sort + pair | sort both, advance always, match on fit | the two pointers | LC 455 |
+| Earliest end first | sort by end, keep if it clears `last_end` | the sort key | LC 435, LC 452 |
 
 - Invariants that never change:
 	- one pass after (at most) a sort → O(n) or O(n log n)

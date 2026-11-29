@@ -122,13 +122,12 @@
 
 - ***Quick Reference Table***
 
-| Task | Tool | Key line | Cost |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| Count primes < n (LC 204) | sieve, array size `n` | `for multiple in range(p * p, n, p)` | O(n log log n) |
-| List primes ≤ n | sieve, array size `n + 1` | same loop, bound `n + 1` | O(n log log n) |
-| n-th prime, small n | trial division over known primes | break at `p * p > candidate` | ~π(√c) tests per candidate |
-| n-th prime, large n | sieve a bound, then index | `primes[n - 1]` | O(limit log log limit) |
-| Single primality test | trial division to √n | `i * i <= x` | O(√n) |
+| Sieve | flag every number, strike multiples from p² | bound: `n` vs `n + 1` | LC 204 |
+| Prime generation | test each candidate against the pool so far | stop: pool size vs a bound | n-th prime |
+| Trial division | divide by primes only, stop at √x | divisor pool vs every integer | is-prime check |
+| Factor reduction | reuse the sieve flags, reduce instead of count | the reduction step | prime factors |
 
 - Invariants that never change:
 	- 1 is not prime; 2 is the only even prime

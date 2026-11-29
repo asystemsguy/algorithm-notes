@@ -405,16 +405,16 @@
 
 - ***Quick Reference Table***
 
-| Pattern | Predicate | On TRUE | Returns |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| Vanilla | `arr[mid] == target` | return mid | mid |
-| First occurrence | `arr[mid] >= target` | save mid, right = mid - 1 | res |
-| Last occurrence | `arr[mid] <= target` | save mid, left = mid + 1 | res |
-| Boundary search | `feasible(mid)` | save mid, right = mid - 1 | res |
-| Rotated find min | `arr[mid] <= arr[-1]` | save mid, right = mid - 1 | res |
-| Rotated search | sorted-half test | return mid | mid |
-| Peak of mountain | `arr[mid] >= arr[mid + 1]` | save mid, right = mid - 1 | res |
-| Split into k parts | `parts_needed(mid) <= k` | save mid, right = mid - 1 | res |
+| One template | TRUE → save mid, move left; FALSE → discard mid | predicate + move direction | every problem |
+| Vanilla | equal → return mid; too small → left, too big → right | comparison against `target` | LC 704 |
+| First / last | TRUE → save mid, then walk toward the edge you want | `>=` first, `<=` last | LC 34 |
+| Answer space | guess x, test feasible(x), save it, try smaller | lo/hi range + `feasible(x)` | LC 875, LC 410 |
+| Rotated array | one half is sorted — ask which, then is target in it | `arr[-1]` min vs sorted half | LC 153, LC 33 |
+| Real-valued | halve until the window is smaller than eps | eps or a fixed iteration count | LC 69 |
+| Unbounded | double the bound until it overshoots, then search it | the doubling factor | infinite sorted array |
+| Peak / bitonic | compare mid with mid+1; falling → save, move left | right neighbour, not a target | LC 852 |
 
 - Invariants that never change:
 	- loop is always `while left <= right`

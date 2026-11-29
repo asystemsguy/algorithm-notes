@@ -148,12 +148,14 @@
 
 - ***Quick Reference Table***
 
-| Variant | Merge | Outside return | Classic |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| Range sum | `left + right` | 0 | LC 307 |
-| Range max | `max(left, right)` | −∞ | AlgoMonster Range Max |
-| Range min | `min(left, right)` | +∞ | same swap |
-| Range gcd | `gcd(left, right)` | 0 | same swap |
+| Flat tree layout | root at 1, kids at 2i and 2i + 1, size 4n | 0-indexed vs 1-indexed root | every problem |
+| Build | fill the leaves, then merge upward | O(n) fill vs n updates | LC 307 |
+| Point update | descend to the leaf, recompute on the way up | which child: idx vs cur_mid | LC 307 |
+| Range query | outside → neutral, inside → cache, else both kids | the two stop tests | LC 307 |
+| Merge family | swap merge and neutral: sum, max, min, gcd | the identity element | LC 307, AlgoMonster Range Max |
+| Lazy propagation | park a pending tag, push it down on demand | the tag and its push | range-update problems |
 
 - Invariants that never change:
 	- node range splits at `cur_mid = (cur_left + cur_right) // 2`

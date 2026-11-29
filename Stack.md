@@ -112,10 +112,13 @@
 
 - ***Quick Reference Table***
 
-| Variant | Stack holds | Key trick | Classics |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| Min stack | values + running minima | push and pop both stacks in lockstep | LC 155 |
-| Calculator | outer result + sign per `(` | `)` pops the sign first, then the result | LC 224 |
+| Nesting match | see `(`? push it; see `)`? pop the last open | what counts as "open" | paren matching |
+| Parallel stack | need a running min? mirror it and pop in lockstep | what the twin stack stores | LC 155 |
+| Checkpoint stack | see `(`? save outer result + sign, reset the group | how many values one frame saves | LC 224 |
+| Sentinel flush | last value never committed? append a trigger char | the sentinel symbol | LC 224 |
+| No-paren evaluator | see `*` or `/`? re-scale one `last` term | which term the operator rewrites | LC 227 |
 
 - Invariants that never change:
 	- LIFO — the last pushed is the first read

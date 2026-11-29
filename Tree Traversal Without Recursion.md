@@ -228,13 +228,14 @@
 
 - ***Quick Reference Table***
 
-| Traversal | Push discipline | When visited | Extra state |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| Inorder | dive left spine, right after visit | on pop | `cur` pointer |
-| Preorder | right, then left | on pop | none |
-| Postorder, reversed | left, then right | after reversing the buffer | output buffer |
-| Postorder, flag | self again, right, left | second pop | `(node, visited)` pairs |
-| Closest k (LC 272) | plain inorder | on pop, into a k-window | sorted window `res` |
+| Explicit stack | a frame is the node plus where to return | push/pop discipline | LC 94, LC 144, LC 145 |
+| Inorder | dive left, pop and visit, then go right | `cur` pointer + visit point | LC 94, LC 230 |
+| Preorder | pop, visit it, push right then left | the two push lines | LC 144 |
+| Postorder by reversal | mirror preorder, then reverse the buffer | push order + buffer | LC 145 |
+| Postorder in place | push the node back marked done, then kids | the done flag | LC 145 |
+| Inorder stream window | keep the stack, stop when the window is settled | the stop test + window | LC 173, LC 230, LC 272 |
 
 - Invariants that never change:
 	- every node is pushed once and popped once → O(n) time

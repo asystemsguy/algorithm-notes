@@ -145,11 +145,13 @@
 
 - ***Quick Reference Table***
 
-| Question | Events | State to keep | Classics |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| how many intervals overlap | `(start, +1)`, `(end, -1)` | counter | LC 253 |
-| tallest live rectangle | `(x, ±h)` | max-heap + lazy delete | LC 218 |
-| total covered area | `(x, ±1, y1, y2)` | merged y-intervals | LC 850 |
+| Event sweep | sort events, measure the strip, then apply | event tuple + tie order | every sweep |
+| Counter state | open +1, close −1, keep the max running total | the delta sign | LC 253 |
+| Heap state | tallest live interval sits on top | max-heap + lazy delete | LC 218 |
+| Merge state | merge the live y-spans, sum the gaps | how the y-list merges | LC 850 |
+| Coordinate compression | rank each coordinate, index an array | rank map vs segment tree | big-coordinate sweeps |
 
 - Invariants that never change:
 	- events are sorted by the sweep coordinate first

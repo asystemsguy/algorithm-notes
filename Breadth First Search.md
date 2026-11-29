@@ -261,13 +261,14 @@
 
 - ***Quick Reference Table***
 
-| Pattern | One-line move | Classics |
-| --- | --- | --- |
-| Level order | snapshot `len(queue)` → one list per level | LC 102 |
-| Zigzag | same loop, reverse every other level | LC 103 |
-| Right side view | record the LAST node of each level | LC 199 |
-| Min depth | return depth at the FIRST leaf | LC 111 |
-| Graph / grid BFS | neighbors + mark visited on enqueue | LC 127, LC 200, LC 994 |
+| Pattern | Easy to recollect | Key knob | Classics |
+| --- | --- | --- | --- |
+| Queue skeleton | seed one, pop left, append the children right | the work done per node | every BFS problem |
+| Level boundary | read `len(queue)` once, loop that many times | what closes a level | LC 102 |
+| Level recording | build the level, then reverse or take last | mode: list / flipped / last | LC 102, LC 103, LC 199 |
+| Early exit | return at the first leaf, don't drain the queue | the stop test + depth | LC 111 |
+| Visited on enqueue | mark when enqueuing, never when dequeuing | neighbor fn + visited key | LC 127, LC 200 |
+| Multi-source layers | push every source; one round = one step | the seed set | LC 994 |
 
 - Invariants that never change:
 	- seed the queue with exactly one element (the root or the start)

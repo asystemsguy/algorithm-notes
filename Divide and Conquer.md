@@ -216,11 +216,13 @@
 
 - ***Quick Reference Table***
 
-| Problem | Split | Combine | Cost |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| Merge sort | `mid = (lo+hi)//2` | merge two sorted runs | O(n log n) |
-| Skyline (LC 218) | building list | walk change points, max the heights | O(n log n) |
-| Count smaller (LC 315) | index range | count cross pairs, then merge | O(n log n) |
+| Split-and-combine template | half it, solve both halves, combine in O(n) | the base case and the combine | every problem |
+| Merge sort | two sorted runs? → merge with two pointers | the merge comparison | merge sort |
+| Skyline merge | two skylines? → max the heights at each change point | emit only when the height changes | LC 218 |
+| Count across halves | count pairs? → charge `j - mid` when a left index lands | `<=` so equal values never count | LC 315 |
+| Pairwise k-way merge | k sorted lists? → merge in pairs, log k rounds | how many inputs one merge takes | LC 23 |
 
 - Invariants that never change:
 	- `[lo, hi)` with `hi - lo <= 1` as the base case

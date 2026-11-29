@@ -510,20 +510,17 @@
 
 - ***Quick Reference Table***
 
-| Family | State | Transition shape | Classics |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| Warmup | `dp[i]` | sum of 2-3 fixed priors | LC 70 Climbing Stairs, LC 1137 Tribonacci |
-| Constant transition | `dp[i]` | take or skip, fixed lookback | LC 198 House Robber, LC 746, LC 983 |
-| Grid | `dp[r][c]` | cell + best of top/left | LC 62/63, LC 64, LC 221, LC 120, LC 174 |
-| Dual-sequence | `dp[i][j]` | match → diagonal, else neighbors | LC 1143 LCS, LC 72, LC 115 |
-| Non-constant | `dp[i]` | 1 + best over all priors | LC 300 LIS |
-| Knapsack 0/1 | `dp[cap]` + item loop | take or skip, cap backwards | LC 416, LC 494 |
-| Unbounded knapsack | `dp[cap]` | reuse allowed, cap forwards | LC 322, LC 518, LC 279 |
-| Weight+value | `dp[cap]` | max value under cap | 0/1 + bounded knapsack |
-| Interval | `dp[i][j]` | grow from smaller intervals | LC 516, LC 647 |
-| Tree | (take, skip) per node | post-order merge from kids | LC 337 House Robber III |
-| Topological | memo per cell/node | best over predecessors | LC 329, Longest String Chain |
-| Bitmask | `dp[mask]` | add one item to the set | TSP-style, n ≤ ~20 |
+| Fixed lookback | fill left to right; each state reads 1-2 priors | sum vs take-or-skip | 70, 198, 746, 983, 1137 |
+| Grid | cell + best of top/left, row-major | which neighbors feed the cell | 62, 63, 64, 120, 174, 221 |
+| Dual-sequence | match → diagonal, else neighbors | the two prefixes | 72, 115, 1143 |
+| Non-constant lookback | 1 + best over every prior | the valid prior set | 300 |
+| Knapsack | take or skip under a cap | cap loop: backwards 0/1, forwards reuse | 416, 494, 322, 518, 279, weight+value |
+| Interval | grow by length; ends inward | the range [i, j] | 516, 647 |
+| Tree | post-order returns (take, skip) | the child pair | 337 |
+| Topological (DAG) | 1 + best successor; recursion orders it | the DAG edges | 329, Longest String Chain |
+| Bitmask | add one unvisited bit; masks in order | the visited set as bits | TSP-style, n ≤ ~20 |
 
 - Invariants that never change:
 	- state → transition → base case, in that order

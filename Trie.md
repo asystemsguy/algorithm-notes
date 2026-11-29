@@ -269,13 +269,13 @@
 
 - ***Quick Reference Table***
 
-| Pattern | Node state / trick | Classics |
-| --- | --- | --- |
-| Insert + search + startsWith | children map + end flag | LC 208 |
-| Prefix count | + count bumped on every insert step | AlgoMonster Prefix Count, LC 1804 |
-| Autocomplete | walk to prefix node, DFS below | LC 642, LC 1268 |
-| Wildcard search | '.' branches over all children | LC 211 |
-| Word Search II | trie of the words prunes board DFS | LC 212 |
+| Pattern | Easy to recollect | Key knob | Classics |
+| --- | --- | --- | --- |
+| Insert + search | walk the chars, create as you go; read the end flag | children map + end flag | LC 208 |
+| Prefix count | bump every node on insert; read the counter on query | per-node count | LC 1804 |
+| Autocomplete | walk to the prefix node, then DFS below it | what you collect below | LC 642, LC 1268 |
+| Wildcard | '.' branches over every child at that level | query-side branching | LC 211 |
+| Word search II | trie of the words prunes the board DFS | cell marking and unmark | LC 212 |
 
 - Invariants that never change:
 	- a node is always `children` + `end` (extra counters optional)

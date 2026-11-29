@@ -559,16 +559,17 @@
 
 - ***Quick Reference Table***
 
-| Family | State carried | Dedup/prune knob | Classics |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| DFS with states | `path` + extras | none — every path valid | LC 17 |
-| Partitions | `path + start` | only cut palindrome prefixes | LC 131 |
-| Parentheses | `open + close` counts | close ≤ open ≤ n | LC 22 |
-| Permutations | `path + used[]` | skip used slots | LC 46, LC 47 |
-| Aggregation | `start` or `rem` | dead branch → inf | LC 322 |
-| Memoized | `start` + `memo` | cache hit → early return | LC 139, LC 91 |
-| Dedup | `path + start + rem` | sort, then skip same value at the same level | LC 39, LC 40, LC 90, LC 47 |
-| Subsets | `path + start` | none — every node is an answer | LC 78, LC 90 |
+| Skeleton | choose → explore → unchoose | edges, leaf, state, record | every problem |
+| Path / Cartesian | carry the route; the pop is the undo | `path` (+ one set per level) | tree paths, LC 17 |
+| Pruning | test the choice BEFORE recursing | `is_valid(choice)` | LC 131 |
+| Extra state | counters or `used[]` ride along | counts, `used[]` | LC 22, LC 46 |
+| Aggregation | leaf returns a number, not a list | `start` / `rem` | LC 322 |
+| Memoization | same full state → cache it | full state + `memo` | LC 139, LC 91, LC 322 |
+| Dedup | sort; skip the same value at the same level | `start` + sorted input | LC 39, LC 40, LC 90, LC 47 |
+| Subsets / combos | every node is an answer; `start` only right | `path + start` | LC 78, LC 90 |
+| Permutations | order matters → `used[]`; two unchooses | `path + used[]` | LC 46, LC 47 |
 
 - Invariants that never change:
 	- choose → explore → unchoose, in that order

@@ -322,15 +322,13 @@
 
 - ***Quick Reference Table***
 
-| Pattern | Sort key | Key move | Classics |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| Merge intervals | start | overlap → extend `last.end` with `max()` | LC 56 |
-| Insert interval | already sorted | before / merge stretch / after | LC 57 |
-| Meeting rooms | start | `next.start < prev.end` → False | LC 252 |
-| Meeting rooms II | start | min-heap of end times, peak size | LC 253 |
-| Non-overlapping intervals | end | drop any `start < last_end` | LC 435 |
-| Arrows to burst balloons | end | one arrow per overlap group | LC 452 |
-| Partition labels | last-occurrence map | extend `end`, cut at `i == end` | LC 763 |
+| Sort-by-start sweep | overlap the last kept? → extend / absorb / fail | on overlap: extend, absorb, or return False | LC 56, LC 57, LC 252 |
+| Peak occupancy heap | rooms needed? → min-heap of ends, size = peak | pop ends `<= start`, then push | LC 253 |
+| Event sweep | two sorted lists? → +1 at a start, −1 at an end | on a tie, process the end first | LC 253 |
+| Sort-by-end greedy | fewest removals? → keep the earliest ender | touching counts? arrows `>`, removals `>=` | LC 435, LC 452 |
+| Implicit interval sweep | letter → its last index; cut when `i == end` | a last-index map instead of a sort | LC 763 |
 
 - Invariants that never change:
 	- sort first — every sweep assumes order

@@ -285,12 +285,15 @@
 
 - ***Quick Reference Table***
 
-| Shape | Pointers | Invariant / move rule | Classics |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| Same direction | slow = write, fast = read | everything before slow is done; fast always moves | LC 26, 27, 283 |
-| Opposite direction | left, right at the ends | answer (if any) sits between them; move the useless side | LC 15, 11, 125, 167 |
-| Fast/slow | slow ×1, fast ×2 | meet inside → cycle | LC 141, 142, 202 |
-| Two sorted arrays | i over `nums1`, j over `nums2` | advance the smaller; at a shared value take the better stretch | LC 1537 |
+| Read / write in place | keep-test passes → write at slow, slow + 1 | the keep-test | LC 26, LC 27, LC 283 |
+| Gap pointers | fast ahead by n; the gap never changes | gap size | LC 876, LC 19 |
+| Converge pair sum | sum too small → left + 1, too big → right - 1 | sorted input + target | LC 167, LC 15 |
+| Converge palindrome | ends mismatch → False; match → both inward | skip rule for junk chars | LC 125 |
+| Greedy converge | area is capped by the shorter wall → move it | which pointer caps the answer | LC 11 |
+| Fast / slow cycle | meet → cycle; slow back to head finds the entry | the `next()` step | LC 141, LC 142, LC 202 |
+| Merge two sorted arrays | advance the smaller; shared value → best stretch | the shared switch points | LC 1537 |
 
 - Sliding window and prefix sums have their own notes: [[Sliding Window]] and [[Prefix Sums]]
 

@@ -321,12 +321,13 @@
 
 - ***Quick Reference Table***
 
-| Pattern | Heap setup | Classics |
-| --- | --- | --- |
-| Top K | min-heap capped at k, evict on overflow | Kth Largest (215), K Closest Points (973) |
-| Merge k sorted | heap of the k current heads | Merge k Sorted Lists (23), Kth Smallest in Matrix (378) |
-| Moving best | max-heap of counts / min-heap of candidates | Reorganize String (767), Ugly Number II (264) |
-| Multiple heaps | lower max-heap + upper min-heap, rebalanced | Median of Data Stream (295) |
+| Pattern | Easy to recollect | Key knob | Classics |
+| --- | --- | --- | --- |
+| Skeleton | push → enforce cap → read the root | min-heap; negate for max | every problem |
+| Bounded top-k | push each; evict the root past k | k + the sort key | 215, 973 |
+| K-way merge | heap of heads; pop min, push its next | one entry per list or row | 23, 378 |
+| Moving best | pop the extreme; release it next turn | held-back entry + seen set | 767, 264 |
+| Two heaps | one half per heap; rebalance sizes | the size split | 295 |
 
 - Invariants that never change:
 	- push, then enforce the cap — every insert, no exceptions

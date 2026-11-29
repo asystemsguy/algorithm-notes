@@ -237,11 +237,13 @@
 
 - ***Quick Reference Table***
 
-| Variant | Shrink rule | Record | Classics |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| Fixed size | none — slide | every window | LC 438 |
-| Longest valid | while INVALID | after fixing | LC 3 |
-| Shortest valid | while VALID | before shrinking | LC 76, 209, 2260 |
+| Fixed size | add one, drop one, record every window | k, the window width | max-sum window |
+| Fixed-size multiset | counts match need → record the window start | `need` counts + width k | LC 438 |
+| Longest valid | grow, shrink while INVALID, record after | the validity rule and state | LC 3 |
+| Shortest valid | grow, shrink while VALID, record first | the validity rule and state | LC 209, LC 2260 |
+| Shortest covering | formed == len(need) → record, then shrink | need/have counts + formed | LC 76 |
 
 - Invariants that never change:
 	- `left` and `right` only move right

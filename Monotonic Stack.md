@@ -242,12 +242,13 @@
 
 - ***Quick Reference Table***
 
-| Pattern | Stack direction | What a pop means | Classics |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| Next greater element | decreasing | the new value is the popped's answer | LC 496, LC 503 (circular) |
-| Daily temperatures | decreasing | answer = index gap between popped and new | LC 739 |
-| Sliding window maximum | decreasing deque | new value dominates the popped, front expires | LC 239 |
-| Largest rectangle | increasing | the popped bar's widest rectangle just closed | LC 84 |
+| Next greater / smaller | bigger to the right? → pop while top < new | direction and strictness of the pop | LC 496 |
+| Circular next greater | array wraps? → loop `2n` and read `i % n` | push only on pass 1 | LC 503 |
+| Daily temperatures | days until warmer? → `i - j` on each pop | what a pop writes: a value or a gap | LC 739 |
+| Sliding window maximum | window max? → decreasing deque, the front expires | evict the front at `dq[0] <= i - k` | LC 239 |
+| Largest rectangle | shorter bar? → pop, height × (i − left − 1) | sentinel 0 flushes the stack | LC 84 |
 
 - Invariants that never change:
 	- the stack/deque holds indices

@@ -101,13 +101,13 @@
 
 - ***Quick Reference Table***
 
-| Task | Loop order | Cost |
-| --- | --- | --- |
-| Dense product | i, p, j | O(m·k·n) |
-| Sparse product | i, p (skip 0), j (skip 0) | O(m·k·n) worst, about nnz(A)·n |
-| Row compression | (p, val) pairs, then j | O(nnz(A)·n) |
-| Transpose | i, j → write [j][i] | O(m·n) |
-| Flatten / unflatten | pos ↔ pos // cols, pos % cols | O(1) |
+| Pattern | Easy to recollect | Key knob | Classics |
+| --- | --- | --- | --- |
+| Triple loop product | hold one factor, walk the other's row | loop order i, p, j | LC 311 |
+| Zero-skip product | test both factors; a zero multiplies nothing | which factor you test | LC 311 |
+| Row compression | store col-value pairs once, loop the pairs | stored pair vs a range | LC 311 |
+| Transpose / rotate | write `a[i][j]` into `t[j][i]` | index direction | transpose, rotate |
+| Flatten / unflatten | pos gives row by div and col by mod | `cols` is the modulus | index conversion |
 
 - Invariants that never change:
 	- the result is m×n, zero-filled before any add

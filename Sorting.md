@@ -183,14 +183,13 @@
 
 - ***Quick Reference Table***
 
-| Sort | Stable | Extra space | Average | Worst | Reach for it when |
-| --- | --- | --- | --- | --- | --- |
-| Built-in (Timsort) | yes | O(n) | O(n log n) | O(n log n) | default choice |
-| Merge sort | yes | O(n) | O(n log n) | O(n log n) | stability or a worst-case bound |
-| Quick sort | no | O(log n) stack | O(n log n) | O(n²) | in-place, average case is enough |
-| Insertion sort | yes | O(1) | O(n²) | O(n²) | tiny or nearly sorted input |
-| Heap sort | no | O(1) | O(n log n) | O(n log n) | O(1) space AND a bound |
-| Counting / radix | yes | O(n + k) | O(n + k) | O(n + k) | small integer keys |
+| Pattern | Easy to recollect | Key knob | Classics |
+| --- | --- | --- | --- |
+| Key sort | one call; the key maps an item to its rank | the key function | default sort |
+| Tuple key | chain rules in a tuple; ties fall through | tuple fields + reverse | multi-rule order |
+| Custom comparator | no key fits → compare the pair itself | the sign convention | LC 179 |
+| Merge sort | split at mid, merge halves, keep ties left | tie rule in the merge | LC 912 |
+| Quick sort | partition around a pivot, it lands fixed | pivot choice | LC 912 |
 
 - Invariants that never change:
 	- comparison sort cannot beat O(n log n); beating it needs key tricks, not comparisons

@@ -647,24 +647,16 @@
 
 - ***Quick Reference Table***
 
-| Variant | Representation | Key trick | Classics |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| BFS shortest path | adjacency list | mark at enqueue, first arrival wins | LC 1971 |
-| Clone graph | node + neighbors | visited = map old → clone | LC 133 |
-| DFS components | adjacency list | relaunch from every unvisited node | LC 323 |
-| Flood fill | grid + 4 offsets | repaint = visited | LC 733 |
-| Number of islands | grid + 4 offsets | count DFS relaunches | LC 200 |
-| Knight moves | grid + 8 jumps | BFS level = moves | LC 1197 |
-| Walls and gates | grid + 4 offsets | multi-source BFS from all gates | LC 286 |
-| Pacific Atlantic | grid + 4 offsets | 2 reverse passes, intersect sets | LC 417 |
-| Word ladder | implicit, wildcard buckets | bucket = adjacency list | LC 127 |
-| Open the lock | implicit 4-digit states | moves = edges, deadends blocked | LC 752 |
-| Sliding puzzle | implicit board states | board layout = one vertex | LC 773 |
-| Topological sort | directed list + indegrees | enqueue only indegree-0 | LC 207, LC 210 |
-| Unique topo order | directed list + indegrees | queue must never hold 2 nodes | LC 444 |
-| Parallel task time | directed list + durations | finish = duration + max(parent) | Task Scheduling 2 |
-| Alien dictionary | directed list + indegrees | first differing letters = edges | LC 269 |
-| Dijkstra | weighted list + heap | min-heap replaces the queue | LC 743 |
+| BFS shortest path | queue from start; first arrival wins | dist map + visited at enqueue | 1971 |
+| Clone graph | register the clone before recursing | old → clone map | 133 |
+| DFS components | relaunch from every unvisited node | launch count = components | 323 |
+| Matrix as graph | cells are vertices; offsets are edges | 4 or 8 offsets; paint = visited | 733, 200, 1197, 286, 417 |
+| Implicit graph | neighbors(state) instead of an adjacency list | state + goal test | 127, 752, 773 |
+| Topological sort | enqueue indegree 0; pop, decrement | indegree + queue width (1 ⇒ unique) | 207, 210, 269, 444 |
+| Topo + longest path | finish = duration + max(parent) | finish[] per node | Task Scheduling 2 |
+| Dijkstra | min-heap replaces the queue; relax on pop | edge weights + dist relax | 743 |
 
 - Invariants that never change:
 	- a graph is vertices + edges → every other view is derived

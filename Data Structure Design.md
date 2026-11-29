@@ -118,13 +118,14 @@
 
 - ***Quick Reference Table***
 
-| Design | Structure A | Structure B | Ops |
+| Pattern | Easy to recollect | Key knob | Classics |
 | --- | --- | --- | --- |
-| LRU Cache (146) | hashmap key → node | doubly linked list in recency order | get, put — O(1) |
-| LFU Cache (460) | key → node, freq → list | pointer to the minimum frequency | get, put — O(1) |
-| Min Stack (155) | stack of values | stack of running minimums | push, pop, top, min — O(1) |
-| Insert-Delete-GetRandom (380) | array of values | value → index map | insert, remove, getRandom — O(1) |
-| Time Map (981) | key → list of (time, value) | binary search on time | set — O(1), get — O(log n) |
+| Map + node list | map holds the node, the list holds the order | which end is newest | LC 146 |
+| Sentinels | dummy head and tail, so splice needs no null checks | prev and next links | LC 146 |
+| Map + freq buckets | key → node, node → its frequency list | the min-freq pointer | LC 460 |
+| Array + index map | swap with the last, then fix that one index | value → index | LC 380 |
+| Map + running min | a second stack of the minimum so far | the min at each depth | LC 155 |
+| Map + sorted log | append (time, value), binary search on read | the query time | LC 981 |
 
 - Invariants that never change:
 	- one node per key, present in both the map and the list

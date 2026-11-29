@@ -435,19 +435,17 @@
 
 - ***Quick Reference Table***
 
-| Pattern | One-line move | Classics |
-| --- | --- | --- |
-| Max depth | return 1 + max of children | LC 104 |
-| Visible node | carry max-so-far down, count nodes that beat it | LC 1448 |
-| Balanced | return height, -1 flags imbalance | LC 110 |
-| Subtree match | sameTree tried at every node | LC 572 |
-| Invert | swap children, then recurse | LC 226 |
-| Valid BST | carry min/max bounds down | LC 98 |
-| Insert into BST | compare and descend | LC 701 |
-| LCA on BST | first split point | LC 235 |
-| Reconstruct | preorder root + inorder split | LC 105 |
-| Serialize | preorder with null markers | LC 297 |
-| General LCA | post-order combine of found flags | LC 236 |
+| Pattern | Easy to recollect | Key knob | Classics |
+| --- | --- | --- | --- |
+| Skeleton | base case first, then a strictly smaller call | base case + shrink rule | factorial, every tree walk |
+| Return-up aggregate | children return; parent combines with 1 + max | combine fn (max, min, sentinel) | LC 104, LC 110 |
+| Carry-down state | put the context in an argument, hand it down | state arg (max so far, bounds) | LC 1448 |
+| Match at every node | sameTree here; if not, or-chain the children | the local equality test | LC 572 |
+| In-place mutate | do the swap, then recurse into both kids | the action at the node | LC 226 |
+| BST ordered descent | compare the value, only one side can hold it | bounds / insert slot / split | LC 98, LC 701, LC 235 |
+| Rebuild from two lists | preorder[0] is the root; inorder splits it | split index, halves sliced | LC 105 |
+| Preorder codec | write nulls out; read one token per call | null marker + shared reader | LC 297 |
+| Post-order combine | children report first, the parent decides | subtree return contract | LC 236 |
 
 - Invariants that never change:
 	- base case first: `node is None` returns the empty answer
