@@ -305,6 +305,7 @@
 - ***Memoization***
 	- Solves: the same state is reached twice → cache it (LC 139, LC 91, LC 322)
 	- Cache on the FULL state → backtracking + memo = DP
+	- Memo caches STATES (speed); dedup removes duplicate VALUES (correctness) → see Deduplication
 	- Word break (LC 139):
 		- Problem: given a string and a word list, decide whether the whole string can be split into those words.
 		- Sample: `leetcode` with `["leet", "code"]` → True ✅.
@@ -390,6 +391,9 @@
 - ***Deduplication***
 	- Solves: duplicate values spawn identical subtrees (LC 40, LC 39)
 	- Sort first → duplicates become neighbors
+	- Memo does NOT replace this:
+		- the same value at two indices → two different states → two identical answers
+		- dedup prunes the branch before it is built; memo only caches what was built
 	- Skip the same value at the SAME tree level:
 		- condition: `i > start and arr[i] == arr[i-1]`
 		- same level = sibling choice → its subtree was already covered
