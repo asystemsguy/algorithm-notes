@@ -129,7 +129,7 @@
 			   └─ "cf" ✅
 			```
 		- Edge case: empty digits return `[]`, never `[""]`.
-	- Beyond phone: subsets, combinations, and permutations reuse this skeleton — each adds one rule (see Subsets, Additional States)
+	- Beyond phone: subsets, combinations, permutations reuse this skeleton — each adds one rule (see Subsets)
 
 - ***Pruning***
 	- Solves: kill a branch the moment it can't succeed (LC 131 palindrome partitioning)
