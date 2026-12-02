@@ -1,7 +1,8 @@
 - Tier: core
 
 - ***The One Template***
-	- Solves: many range-sum queries; subarray sums with negatives
+	- Solves: many range-sum queries on a static array; subarray sums with negatives
+	- Mental model: `pre[i]` = the total of everything BEFORE index `i`
 	- Build once, then every range sum is one subtraction
 	- Code:
 		```python
@@ -12,12 +13,18 @@
 		```
 	- Why: each range sum becomes O(1) after O(n) preprocessing.
 	- How: `pre[0] = 0`; append `pre[-1] + x`; `sum(arr[i..j]) = pre[j + 1] - pre[i]`.
+	- Why the leading 0:
+		- a range starting at 0 is `pre[j + 1] - pre[0]` = `pre[j + 1]` — no special case
+		- without it, every query with `i = 0` needs its own branch
 	- Trace — `[1,2,3]`:
 		```text
-		pre = [0]
-		x 1 → [0,1]
-		x 2 → [0,1,3]
-		x 3 → [0,1,3,6]
+		arr = [1, 2, 3]
+
+		  x   pre after        why
+		  1   [0, 1]           0 + 1
+		  2   [0, 1, 3]        1 + 2
+		  3   [0, 1, 3, 6]     3 + 3
+
 		sum arr[0..1] = pre[2] - pre[0] = 3 - 0 = 3 ✅
 		```
 	- The knobs:
@@ -25,34 +32,12 @@
 		- store PRODUCTs → product except self
 		- store COUNTS in a hashmap → subarray sum = k
 		- 2D → a prefix grid for rectangle sums
+	- Two carriers of the running total:
+		- the whole array → random-access range queries (LC 303)
+		- counts in a hashmap → streaming "how many subarrays" (LC 560)
 	- Cost: O(n) build, O(1) per query, O(n) space
 
-- ***Subarray Sum Equals K*** (LC 560) - negatives allowed
-	- Solves: count the subarrays whose sum is exactly k
-	- Problem: given an array that may contain negatives, count the subarrays whose sum equals k.
-	- Sample: `[1,1,1]`, k = 2 → `2` ✅.
-	- Code:
-		```python
-		count = {0: 1}
-		cur = res = 0
-		for x in arr:
-		    cur += x
-		    res += count.get(cur - k, 0)   # an earlier prefix completes the pair
-		    count[cur] = count.get(cur, 0) + 1
-		```
-	- Why: each subarray is a pair of prefixes, and a hashmap finds the earlier one in O(1).
-	- How:
-		- looks for a PAST prefix that completes the pair.
-		- same "pair up values" idea as two sum, but on prefix values.
-		- replaces the window when negatives break monotonicity.
-	- Trace — `[1,1,1]`, k = 2:
-		```text
-		x 1: cur 1 → need -1 → res 0; count {0:1, 1:1}
-		x 1: cur 2 → need  0 → res 1 ✅; count {0:1, 1:1, 2:1}
-		x 1: cur 3 → need  1 → res 2 ✅
-		```
-
-- ***Range Sum Query (Immutable)*** (LC 303)
+- ***Range Sum Query (Immutable)*** (LC 303) - the direct application
 	- Solves: answer many static range-sum queries in O(1) each
 	- Problem: given an integer array, answer repeated `sumRange(i, j)` queries in O(1) each.
 	- Sample: `nums = [-2,0,3,-5,2,-1]`, `sumRange(0,2)` → `1`, `sumRange(2,5)` → `-1` ✅.
@@ -70,9 +55,41 @@
 	- How: store `pre` with the leading 0; a query is `pre[j + 1] - pre[i]`.
 	- Trace — `nums = [-2,0,3,-5,2,-1]`:
 		```text
-		pre = [0, -2, -2, 1, -4, -2, -3]
-		sumRange(0,2) = pre[3] - pre[0] = 1 - 0 = 1 ✅
-		sumRange(2,5) = pre[6] - pre[2] = -3 + 2 = -1 ✅
+		nums  = [-2,  0,  3, -5,  2, -1]
+		pre   = [ 0, -2, -2,  1, -4, -2, -3]
+		index     0   1   2   3   4   5   6
+
+		sumRange(0, 2) = pre[3] - pre[0] =  1 -   0    =  1 ✅
+		sumRange(2, 5) = pre[6] - pre[2] = -3 - (-2)   = -1 ✅
+		```
+
+- ***Subarray Sum Equals K*** (LC 560) - negatives allowed
+	- Solves: count the subarrays whose sum is exactly k
+	- Problem: given an array that may contain negatives, count the subarrays whose sum equals k.
+	- Sample: `[1,1,1]`, k = 2 → `2` ✅.
+	- Code:
+		```python
+		count = {0: 1}
+		cur = res = 0
+		for x in arr:
+		    cur += x
+		    res += count.get(cur - k, 0)   # an earlier prefix completes the pair
+		    count[cur] = count.get(cur, 0) + 1
+		```
+	- Why: each subarray is a pair of prefixes, and a hashmap finds the earlier one in O(1).
+	- How:
+		- `cur` = the prefix ending at the current index
+		- the answer needs an EARLIER prefix worth `cur - k` → `count` holds every value seen so far
+		- seed `{0: 1}` so a subarray starting at index 0 is counted
+		- insert `cur` AFTER the lookup — otherwise an index could pair with itself
+		- replaces the window when negatives break monotonicity
+		- same "pair up values" idea as two sum, but on prefix values.
+	- Trace — `[1,1,1]`, k = 2:
+		```text
+		step   x   cur   need = cur-k   seen[need]   res   map after step
+		 1     1    1        -1              0        0    {0:1, 1:1}
+		 2     1    2         0              1        1    {0:1, 1:1, 2:1}
+		 3     1    3         1              1        2    {0:1, 1:1, 2:1, 3:1}
 		```
 
 - ***Product of Array Except Self*** (LC 238) - no division
@@ -98,8 +115,56 @@
 	- How: left pass fills prefix products; right pass multiplies suffix products in place; O(1) extra besides the output.
 	- Trace — `[1,2,3,4]`:
 		```text
-		after left pass:  [1, 1, 2, 6]
-		after right pass: [24, 12, 8, 6] ✅
+		left pass   res[i] = product of nums[0..i-1]
+		  i=0   res[0] = 1    then left = 1
+		  i=1   res[1] = 1    then left = 2
+		  i=2   res[2] = 2    then left = 6
+		  i=3   res[3] = 6    then left = 24
+		  res = [1, 1, 2, 6]
+
+		right pass  res[i] *= product of nums[i+1..]
+		  i=3   res[3] = 6    × 1  = 6
+		  i=2   res[2] = 2    × 4  = 8
+		  i=1   res[1] = 1    × 12 = 12
+		  i=0   res[0] = 1    × 24 = 24
+		  res = [24, 12, 8, 6] ✅
+		```
+
+- ***2D Prefix Grid*** (LC 304) - rectangle sums
+	- Solves: many rectangle-sum queries on a static matrix
+	- Problem: given a matrix, answer repeated sum queries over an axis-aligned rectangle in O(1).
+	- Sample: `[[1,2,3],[4,5,6],[7,8,9]]`, rectangle rows 1..2 × cols 1..2 → `5+6+8+9` = `28` ✅.
+	- Code:
+		```python
+		def build(grid):
+		    rows, cols = len(grid), len(grid[0])
+		    pre = [[0] * (cols + 1) for _ in range(rows + 1)]
+		    for r in range(rows):
+		        for c in range(cols):
+		            pre[r + 1][c + 1] = (grid[r][c] + pre[r][c + 1]
+		                                 + pre[r + 1][c] - pre[r][c])
+		    return pre
+
+		def rect_sum(pre, r1, c1, r2, c2):
+		    return (pre[r2 + 1][c2 + 1] - pre[r1][c2 + 1]
+		            - pre[r2 + 1][c1] + pre[r1][c1])
+		```
+	- Why: a rectangle is the whole prefix minus the strip above and the strip left, plus the corner counted twice.
+	- How:
+		- one extra row and column of zeros = the 2D version of `pre[0] = 0`
+		- build: `cell + top + left - top-left` (the top-left is added twice)
+		- query: `bottom-right - top-strip - left-strip + top-left`
+	- Trace — the 3×3 grid above:
+		```text
+		pre  (row 0 and col 0 are the zero border)
+		      c0   c1   c2   c3
+		r0     0    0    0    0
+		r1     0    1    3    6
+		r2     0    5   12   21
+		r3     0   12   27   45
+
+		rect(1,1,2,2) = pre[3][3] - pre[1][3] - pre[3][1] + pre[1][1]
+		              =    45     -     6      -    12     +    1     = 28 ✅
 		```
 
 - ***When to reach for prefix sums***
@@ -111,9 +176,12 @@
 
 - ***Gotchas***
 	- `pre[0] = 0` and `j + 1` — the off-by-one that ruins every query
+	- the range is `pre[j + 1] - pre[i]`, never `pre[j] - pre[i]`
 	- the subarray hashmap needs `{0: 1}` seeded, or subarrays starting at 0 are missed
+	- insert the current prefix after the lookup, or an index pairs with itself
 	- count vs existence: `res += count.get(cur - k, 0)` counts; a bare `.get()` only tests
 	- products: zeros make division useless → two passes
+	- 2D: forgetting the double-counted corner makes every query drift
 	- prefix sums are for STATIC arrays; point updates → [[Segment Tree]]
 
 - ***Quick Reference Table***
@@ -124,7 +192,7 @@
 | Prefix + hashmap | running cur; a past prefix cur - k completes it | counts, and a `{0: 1}` seed | LC 560 |
 | Prefix + set | same lookup, but stop at the first past prefix | set instead of counters | LC 560 |
 | Prefix products | left pass, then right pass; no division | the combine op | LC 238 |
-| 2D prefix grid | four corners, inclusion–exclusion | two dimensions to correct | rectangle sums |
+| 2D prefix grid | four corners, inclusion–exclusion | two dimensions to correct | LC 304 |
 
 - Invariants that never change:
 	- `pre[i]` = the sum of everything before index i

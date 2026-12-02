@@ -24,7 +24,7 @@ Concept sections around the blocks cover recognition triggers, gotchas, a quick-
 | Binary Search | vanilla, first/last occurrence, boundary search, rotated min/target, real-valued, exponential, peak of mountain, newspapers (split-minimax) |
 | Two Pointers | same direction, opposite direction, two sorted arrays (teleporter), cycle finding |
 | Sliding Window | fixed size, longest, shortest, anagrams, consecutive cards, minimum window substring |
-| Prefix Sums | prefix array, subarray sum = k, range-sum queries, product except self |
+| Prefix Sums | prefix array, range-sum queries, subarray sum = k, product except self, 2D rectangle sums |
 | Depth First Search | tree recursion, carry-down vs return-up, BST operations, reconstruct, serialize, LCA |
 | Breadth First Search | level order, zigzag, right side view, min depth, graph/grid BFS |
 | Backtracking | state-space template, pruning, extra state, aggregation, memoization, dedup, subsets |
