@@ -36,6 +36,8 @@
 		- store PRODUCTs → problem: for every index, the product of all OTHER elements (LC 238)
 			- why not divide: the easy answer is total ÷ nums[i], but one zero breaks it
 			- answer: sweep left → right keeping the product of `nums[0..i-1]`, then sweep back multiplying `nums[i+1..]`
+			- `left` is the prefix product — same "before i" window as `pre[i]`, just `×` instead of `+`
+			- `right` is the suffix product; read it before `right *= nums[i]`, so `nums[i]` stays out
 			- both halves skip `nums[i]` — their product is "everything except me"
 			- only the operator changes (`+` → `×`); the left/right skeleton is identical
 			- e.g. `[1,2,3,4]`, i = 2: before = `nums[0..1]` = 2, after = `nums[3..]` = 4 → `2 × 4` = 8
