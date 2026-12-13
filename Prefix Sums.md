@@ -32,16 +32,20 @@
 		- store SUMs → a range becomes one subtraction
 			- `pre[j + 1] - pre[i]` assumes nothing about sign → negatives are fine
 			- that is why this beats a sliding window when values can be negative
+			- e.g. `[1,2,3,4]`: `pre[4] - pre[1]` = 10 − 1 = 9 = `2 + 3 + 4`
 		- store PRODUCTs → "all except me" becomes prefix × suffix
 			- two passes replace division, since a single zero poisons any quotient
 			- only the combine op changes (`*` instead of `+`); the shape does not
+			- e.g. `[1,2,3,4]` at index 2: left `1 × 2` = 2, right `4` → `2 × 4` = 8
 		- store COUNTS keyed by prefix VALUE → each index asks "how many earlier prefixes equal `cur - k`?"
 			- the array is not kept; the prefix value IS the key, so the map is a frequency table
 			- swap counts for a first-index map → longest subarray with sum k instead of how many (LC 325)
 			- swap counts for a plain set → existence only, "has this prefix occurred?" (LC 560 variant)
+			- e.g. `[1,2,3]`, k = 3: prefixes 1, 3, 6 → 3 − 3 = 0 (seed) gives `[1,2]`, 6 − 3 = 3 gives `[3]`
 		- 2D → the same subtraction with two dimensions to correct
 			- a rectangle = whole block − strip above − strip left + corner counted twice
 			- one extra row and column of zeros = the 2D version of `pre[0] = 0`
+			- e.g. the 3×3 grid below, rows 1..2 × cols 1..2 = `45 − 6 − 12 + 1` = 28
 		- constant across all four: build once, then every answer is a difference of two stored values
 	- Two carriers of the running total — choose by what the next query needs:
 		- keep the whole array → any `[i, j]` is answerable later, in any order
