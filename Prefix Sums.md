@@ -34,6 +34,7 @@
 			- that is why this beats a sliding window when values can be negative
 			- e.g. `[1,2,3,4]`: `pre[4] - pre[1]` = 10 − 1 = 9 = `2 + 3 + 4`
 		- store PRODUCTs → problem: for every index, the product of all OTHER elements (LC 238)
+			- **UNLIKE SUMS: two directions, not one** — sums need only the left prefix, products need left AND right
 			- why not divide: the easy answer is total ÷ nums[i], but one zero breaks it
 			- sums undo with subtraction; products would need ÷ — no inverse, so rebuild the suffix instead
 			- answer: sweep left → right keeping the product of `nums[0..i-1]`, then sweep back multiplying `nums[i+1..]`
@@ -137,7 +138,7 @@
 		        right *= nums[i]
 		    return res
 		```
-	- Why: product-except-self = (prefix product) × (suffix product) — two directions, not one array like sums.
+	- Why: product-except-self = (prefix product) × (suffix product) — **two directions, not one array** like sums.
 	- How: left pass writes prefix products INTO `res`; right pass walks back with a suffix scalar; O(1) extra.
 	- Trace — `[1,2,3,4]`:
 		```text
