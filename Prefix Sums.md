@@ -35,6 +35,7 @@
 			- e.g. `[1,2,3,4]`: `pre[4] - pre[1]` = 10 − 1 = 9 = `2 + 3 + 4`
 		- store PRODUCTs → problem: for every index, the product of all OTHER elements (LC 238)
 			- why not divide: the easy answer is total ÷ nums[i], but one zero breaks it
+			- sums undo with subtraction; products would need ÷ — no inverse, so rebuild the suffix instead
 			- answer: sweep left → right keeping the product of `nums[0..i-1]`, then sweep back multiplying `nums[i+1..]`
 			- `left` is the prefix product — same "before i" window as `pre[i]`, just `×` instead of `+`
 			- `right` is the suffix product; read it before `right *= nums[i]`, so `nums[i]` stays out
