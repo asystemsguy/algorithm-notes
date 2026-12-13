@@ -16,6 +16,7 @@
 	- Why the leading 0:
 		- a range starting at 0 is `pre[j + 1] - pre[0]` = `pre[j + 1]` — no special case
 		- without it, every query with `i = 0` needs its own branch
+		- `pre[j + 1]` = `arr[0..j]`, j INCLUDED; `pre[j]` stops one short — that is the `j + 1`
 	- Trace — `[1,2,3]`:
 		```text
 		arr = [1, 2, 3]
