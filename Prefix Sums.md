@@ -35,9 +35,10 @@
 			- e.g. `[1,2,3,4]`: `pre[4] - pre[1]` = 10 − 1 = 9 = `2 + 3 + 4`
 		- store PRODUCTs → problem: for every index, the product of all OTHER elements (LC 238)
 			- why not divide: the easy answer is total ÷ nums[i], but one zero breaks it
-			- answer: sweep left → right keeping the "before" product, then sweep back multiplying "after"
+			- answer: sweep left → right keeping the product of `nums[0..i-1]`, then sweep back multiplying `nums[i+1..]`
+			- both halves skip `nums[i]` — their product is "everything except me"
 			- only the operator changes (`+` → `×`); the left/right skeleton is identical
-			- e.g. `[1,2,3,4]`, i = 2: before = `1 × 2` = 2, after = `4` → `2 × 4` = 8
+			- e.g. `[1,2,3,4]`, i = 2: before = `nums[0..1]` = 2, after = `nums[3..]` = 4 → `2 × 4` = 8
 		- store COUNTS keyed by prefix VALUE → problem: how many subarrays sum to exactly k (LC 560)
 			- answer: each index asks "how many earlier prefixes equal `cur - k`?"
 			- the array is not kept; the prefix value IS the key, so the map is a frequency table
