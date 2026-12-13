@@ -29,26 +29,27 @@
 		sum arr[0..1] = pre[2] - pre[0] = 3 - 0 = 3 ✅
 		```
 	- The knobs — what you store decides what a prefix can answer:
-		- store SUMs → a range becomes one subtraction
-			- `pre[j + 1] - pre[i]` assumes nothing about sign → negatives are fine
+		- store SUMs → problem: many `sum(arr[i..j])` queries on one static array
+			- answer: `pre[j + 1] - pre[i]` — no sign assumption, so negatives are fine
 			- that is why this beats a sliding window when values can be negative
 			- e.g. `[1,2,3,4]`: `pre[4] - pre[1]` = 10 − 1 = 9 = `2 + 3 + 4`
-		- store PRODUCTs → "all except me" = (product before i) × (product after i)
-			- the obvious way is total ÷ nums[i], but one zero breaks it (and 0 ÷ 0 is undefined)
-			- so sweep left → right storing the "before" product, then sweep back multiplying the "after" product
-			- only the operator changes (`+` → `×`); the left/right two-pass skeleton is identical
+		- store PRODUCTs → problem: for every index, the product of all OTHER elements (LC 238)
+			- why not divide: the easy answer is total ÷ nums[i], but one zero breaks it
+			- answer: sweep left → right keeping the "before" product, then sweep back multiplying "after"
+			- only the operator changes (`+` → `×`); the left/right skeleton is identical
 			- e.g. `[1,2,3,4]`, i = 2: before = `1 × 2` = 2, after = `4` → `2 × 4` = 8
-		- store COUNTS keyed by prefix VALUE → each index asks "how many earlier prefixes equal `cur - k`?"
+		- store COUNTS keyed by prefix VALUE → problem: how many subarrays sum to exactly k (LC 560)
+			- answer: each index asks "how many earlier prefixes equal `cur - k`?"
 			- the array is not kept; the prefix value IS the key, so the map is a frequency table
 			- swap counts for a first-index map → longest subarray with sum k instead of how many (LC 325)
 			- swap counts for a plain set → existence only, "has this prefix occurred?" (LC 560 variant)
 			- e.g. `[1,2,3]`, k = 3: prefixes 1, 3, 6 → 3 − 3 = 0 (seed) gives `[1,2]`, 6 − 3 = 3 gives `[3]`
-		- 2D → the same subtraction with two dimensions to correct
-			- a rectangle = whole block − strip above − strip left + corner counted twice
+		- 2D → problem: sum of any axis-aligned rectangle in a static matrix (LC 304)
+			- answer: whole block − strip above − strip left + corner counted twice
 			- one extra row and column of zeros = the 2D version of `pre[0] = 0`
 			- e.g. the 3×3 grid below, rows 1..2 × cols 1..2 = `45 − 6 − 12 + 1` = 28
-		- constant across all four: build once, then every answer is a difference of two stored values
-	- Two carriers of the running total — choose by what the next query needs:
+		- common across all four: build the running state once, then answer from it instead of re-adding
+	- Two carriers of the running total — problem: earlier prefixes must survive; where do they live?
 		- keep the whole array → any `[i, j]` is answerable later, in any order
 			- costs O(n) space; wins when one static array is queried many times (LC 303)
 			- built once and never touched again — which is exactly the "immutable" precondition
