@@ -33,10 +33,11 @@
 			- `pre[j + 1] - pre[i]` assumes nothing about sign → negatives are fine
 			- that is why this beats a sliding window when values can be negative
 			- e.g. `[1,2,3,4]`: `pre[4] - pre[1]` = 10 − 1 = 9 = `2 + 3 + 4`
-		- store PRODUCTs → "all except me" becomes prefix × suffix
-			- two passes replace division, since a single zero poisons any quotient
-			- only the combine op changes (`*` instead of `+`); the shape does not
-			- e.g. `[1,2,3,4]` at index 2: left `1 × 2` = 2, right `4` → `2 × 4` = 8
+		- store PRODUCTs → "all except me" = (product before i) × (product after i)
+			- the obvious way is total ÷ nums[i], but one zero breaks it (and 0 ÷ 0 is undefined)
+			- so sweep left → right storing the "before" product, then sweep back multiplying the "after" product
+			- only the operator changes (`+` → `×`); the left/right two-pass skeleton is identical
+			- e.g. `[1,2,3,4]`, i = 2: before = `1 × 2` = 2, after = `4` → `2 × 4` = 8
 		- store COUNTS keyed by prefix VALUE → each index asks "how many earlier prefixes equal `cur - k`?"
 			- the array is not kept; the prefix value IS the key, so the map is a frequency table
 			- swap counts for a first-index map → longest subarray with sum k instead of how many (LC 325)
