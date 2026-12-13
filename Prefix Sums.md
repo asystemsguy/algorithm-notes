@@ -137,8 +137,8 @@
 		        right *= nums[i]
 		    return res
 		```
-	- Why: product-except-self = (prefix product) × (suffix product), so two passes replace division.
-	- How: left pass fills prefix products; right pass multiplies suffix products in place; O(1) extra besides the output.
+	- Why: product-except-self = (prefix product) × (suffix product) — two directions, not one array like sums.
+	- How: left pass writes prefix products INTO `res`; right pass walks back with a suffix scalar; O(1) extra.
 	- Trace — `[1,2,3,4]`:
 		```text
 		left pass   res[i] = product of nums[0..i-1]
