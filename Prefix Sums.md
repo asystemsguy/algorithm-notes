@@ -57,11 +57,13 @@
 			- only the operator changes (`+` → `×`); the left/right skeleton is identical
 			- e.g. `[1,2,3,4]`, i = 2: before = `nums[0..1]` = 2, after = `nums[3..]` = 4 → `2 × 4` = 8
 		- store COUNTS keyed by prefix VALUE → problem: how many subarrays sum to exactly k (LC 560)
-			- answer: each index asks "how many earlier prefixes equal `cur - k`?"
-			- the array is not kept; the prefix value IS the key, so the map is a frequency table
-			- swap counts for a first-index map → longest subarray with sum k instead of how many (LC 325)
-			- swap counts for a plain set → existence only, "has this prefix occurred?" (LC 560 variant)
-			- e.g. `[1,2,3]`, k = 3: prefixes 1, 3, 6 → 3 − 3 = 0 (seed) gives `[1,2]`, 6 − 3 = 3 gives `[3]`
+			- answer: at each index, `cur - k` is the earlier prefix you need; the map counts how often it occurred
+			- no prefix array is stored — only `cur` plus a map from prefix value → times seen; `{0: 1}` is the empty prefix
+			- what you store per prefix decides the question:
+				- a count → how many subarrays (LC 560)
+				- the earliest index → how long the best subarray is (LC 325)
+				- presence only → whether any such subarray exists (a set)
+			- e.g. `[1,2,3]`, k = 3: `cur` = 3 needs 0 → the seed counts `[1,2]`; `cur` = 6 needs 3 → `[3]`
 		- 2D → problem: sum of any axis-aligned rectangle in a static matrix (LC 304)
 			- answer: whole block − strip above − strip left + corner counted twice
 			- one extra row and column of zeros = the 2D version of `pre[0] = 0`
@@ -230,7 +232,7 @@
 | --- | --- | --- | --- |
 | Prefix array | leading 0; range = pre[j + 1] - pre[i] | what you accumulate | LC 303 |
 | Prefix + hashmap | running cur; a past prefix cur - k completes it | counts, and a `{0: 1}` seed | LC 560 |
-| Prefix + set | same lookup, but stop at the first past prefix | set instead of counters | LC 560 |
+| Prefix + set | same running cur, but only presence is tracked | set vs counts | LC 560 |
 | Prefix products | left pass, then right pass; no division | the combine op | LC 238 |
 | 2D prefix grid | four corners, inclusion–exclusion | two dimensions to correct | LC 304 |
 
