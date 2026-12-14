@@ -1,5 +1,18 @@
 - Tier: advanced
 
+- ***What changed from trial division***
+	- The problem changed:
+		- trial division answers "is x prime" for one number, then throws the work away
+		- the question is now a whole RANGE: count or list every prime below n
+		- re-deriving each number from scratch costs O(n√n) — fatal once n reaches 10^7
+		- "n-th prime" is the same range question with one index read at the end
+	- The solution changed:
+		- no division at all — one boolean per number, and the index IS the number
+		- each prime strikes its multiples from p², so every composite dies once, by its smallest factor
+		- the outer loop stops at √n: a bigger p has no unmarked multiple left
+		- the answer becomes `sum(is_prime)`, not the last surviving divisor probe
+	- One-line delta: **trial division re-proves each number; the sieve disposes of every composite once and answers for all.**
+
 - ***The One Idea***
 	- Solves: "count primes", "n-th prime", "is it prime" — small number-theory primitives that ride along inside bigger problems
 	- Two tools cover almost every interview case:

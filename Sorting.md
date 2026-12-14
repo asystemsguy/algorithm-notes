@@ -2,6 +2,19 @@
 
 - Comparison sorting costs O(n log n); stability and the comparator shape decide which sort to use.
 
+- ***What changed from the unsorted scan***
+	- The problem changed:
+		- an unsorted scan answers one position at a time and re-reads the input for each → O(n²) comparisons
+		- "which of these two comes first" is answerable locally, and that local answer is the whole cost
+		- order is asked for once and then reused by every later pass, so paying up front is worth it
+		- equal items may need to keep their arrival order → the tie rule becomes part of the answer
+	- The solution changed:
+		- drop the per-position rescan: spend the comparisons once, in a divide-and-conquer shape → O(n log n)
+		- drop the inline test repeated at every site: a key function states the rule in one place
+		- replace the growing sorted prefix with a scratch array (merge) or in-place partitions (quick)
+		- add an explicit tie decision — `<=` in the merge, `<=` in the partition, keeps equal items in input order
+	- One-line delta: **a scan rebuilds the answer for every position; one sort builds the order every later pattern reads.**
+
 - ***The One Template***
 	- Solves: put a collection in order under some rule, in one call
 	- Problem: given a list of items and a rule for ordering two of them, return the items in that order.

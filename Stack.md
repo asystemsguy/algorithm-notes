@@ -1,5 +1,19 @@
 - Tier: advanced
 
+- ***What changed from the array index***
+	- The problem changed:
+		- an array answers "the element at position i" — any position, any order, in O(1)
+		- here the position is unknown: the thing wanted is whatever is still open and came last
+		- access is not random but strictly reversed — last in, first read
+		- the question is about nesting and undo, never about addressing
+	- The solution changed:
+		- drop indexing: no `arr[i]`, no offset arithmetic, no notion of where anything sits
+		- keep one end only — `append` and `pop` — and the last push is the next read
+		- the invariant: every push gets exactly one pop, in reverse → a `)` never skips a frame
+		- state rides along instead: a parallel `mins` stack, or a saved frame of `res` and `sign`
+		- cost is O(1) per operation, but only at the top — the middle is unreachable by design
+	- One-line delta: **LIFO replaces random access — you lose O(1) at any index and gain O(1) on the last open item.**
+
 - ***The One Idea***
 	- Solves: "the latest thing still open" problems — nesting, undo, a running minimum
 	- A stack is LIFO: the last thing in is the first thing out

@@ -1,5 +1,18 @@
 - Tier: core
 
+- ***What changed from Sorting***
+	- The problem changed:
+		- a sort is asked for the whole order; a heap is asked for one rank — kth largest, k closest, the next extreme
+		- the input may arrive over time, so there is no array to sort at all (LC 295, LC 264)
+		- k is often tiny next to n → ranking all n is work nobody reads
+		- the winner can change every turn → a one-shot order cannot follow it (LC 23, LC 767)
+	- The solution changed:
+		- drop the full ordering: keep only the k best hot, and evict the wrongest on overflow
+		- drop the flat O(n log n): each value sinks at most O(log k) levels → O(n log k) time, O(k) space
+		- drop stability and the total order: a heap promises the root only, never the interior
+		- add a dedup set where the same key can be regenerated (LC 264), and an index for tie-breaks (LC 23)
+	- One-line delta: **a sort buys a complete order you never read; a heap buys only the extreme, for O(k) space.**
+
 - ***The One Template***
 	- Every top-k pattern in this note uses the same skeleton
 	- A bounded heap: keep only the k best so far

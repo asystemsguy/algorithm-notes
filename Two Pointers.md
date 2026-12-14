@@ -1,5 +1,18 @@
 - Tier: core
 
+- ***What changed from Binary Search***
+	- The problem changed:
+		- the old question was about ONE position; this one is about a PAIR or a partition
+		- the input may be a linked list, with no index and no random access at all
+		- the answer can be "which prefix survives" (dedupe in place), not a found value
+		- no scalar test at `mid` exists, so you cannot tell which half is dead
+	- The solution changed:
+		- dropped: `mid`, the halving, and `res` as a saved candidate index
+		- added: two indices with independent meanings — read/write, gap, converge pair, one per array
+		- added: a move rule that must eliminate candidates safely, replacing the monotone predicate
+		- cost moves from O(log n) with random access to O(n) in a single forward pass, O(1) space
+	- One-line delta: **a monotone test over indices buys log n; without one, two pointers buy O(n).**
+
 - ***The One Idea***
 	- Solves: pair / partition / window problems in ONE pass, O(n) instead of O(n²)
 	- Brute force: try every pair → O(n²)

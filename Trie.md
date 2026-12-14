@@ -1,5 +1,19 @@
 - Tier: advanced
 
+- ***What changed from a hashmap of strings***
+	- The problem changed:
+		- a hashmap answers "is this exact string stored?" and says nothing about what lies between
+		- the queries want the in-between: which words start with `app`, and how many
+		- hashing the whole string throws the prefix away → every prefix query scans all keys
+		- shared prefixes are re-hashed per word: `app` lives inside app, apple, apply
+	- The solution changed:
+		- drop the whole-string key — the key is now ONE character per edge
+		- a word stops being an entry and becomes a PATH from the root → shared prefixes share nodes
+		- lookup stops being hash-and-compare and becomes a walk, O(len(word)) not O(#words)
+		- one flag per node: a node is only a prefix, `end` is what makes it a word
+		- one counter per node turns "how many words start here?" into a single read
+	- One-line delta: **store the prefix, not the string — a hash probe becomes a walk, and each prefix owns a subtree.**
+
 - ***The One Template***
 	- Every pattern in this note uses the same skeleton
 	- A node is always: `children` map + `end` flag

@@ -1,5 +1,18 @@
 - Tier: core
 
+- ***What changed from Sorting***
+	- The problem changed:
+		- the objects are ranges `[start, end]`, so two of them can overlap, contain, or just touch
+		- "which comes first" is no longer obvious: a range has two ends, and only one of them drives the sweep
+		- the ask is about neighbours — merge them, drop one, open one more room (LC 56, LC 435, LC 253)
+		- the input may arrive sorted and disjoint, so the sort itself is sometimes skipped (LC 57)
+	- The solution changed:
+		- drop the general order: commit to ONE end — start for merge/insert/rooms, end for removals/arrows
+		- drop the comparator: the sort key IS the algorithm, and the wrong end makes the greedy fail (LC 435)
+		- replace the finished array with one running `last.end`, compared against each new `start`
+		- add two conventions the sweep must settle: whether touching counts, and `max()` when extending
+	- One-line delta: **sorting gives you an order; intervals need you to choose which end that order is on.**
+
 - ***The One Template***
 	- Every pattern in this note uses the same skeleton
 	- Represent an interval as `[start, end]`

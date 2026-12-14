@@ -1,5 +1,18 @@
 - Tier: core
 
+- ***What changed from Two Pointers***
+	- The problem changed:
+		- the answer is CONTIGUOUS — a stretch of the array, not any pair of indices
+		- the question is now best or worst over all windows, not "does a valid pair exist"
+		- validity is a state property (counts, a set) that no single comparison can decide
+		- dropping the state forces re-reading elements, which destroys the O(n) bound
+	- The solution changed:
+		- dropped: the "which pointer is dead" elimination and the arbitrary jump moves — no per-element proof now
+		- added: a running state (sum, set, counts) that mirrors exactly `arr[left..right]`
+		- added: record placement as a knob — after fixing (longest) vs before shrinking (shortest)
+		- replaced: two movers with one engine — `right` grows, `left` shrinks while the rule demands; cost is now amortized
+	- One-line delta: **two pointers decide which element to drop; a window keeps a running state so it can decide.**
+
 - ***The One Template***
 	- Solves: best CONTIGUOUS subarray / substring under a rule
 	- The window is the stretch between `left` and `right`

@@ -1,5 +1,19 @@
 - Tier: core
 
+- ***What changed from Depth First Search***
+	- The problem changed:
+		- DFS is handed a tree; backtracking has to build one — edges are generated while recursing
+		- a state is the path so far, a choice is an edge, and every leaf is a complete answer
+		- the output is the list of all paths, not one aggregate value returned up
+		- inputs stay small (n ≤ ~20) because the state tree grows as 2^n or n!
+	- The solution changed:
+		- the same recursion, wrapped in choose → explore → unchoose, with the undo in the same frame
+		- one shared mutable `path` list rides along, plus a `start` index that only moves forward
+		- the return is dropped: leaves do `res.append(path.copy())`, and nothing is combined on the way up
+		- `is_valid(choice)` prunes before recursing, and a memo key must cover the FULL state
+		- `used[]` is per-branch state — set before the call, cleared after it
+	- One-line delta: **DFS folds the tree into one returned value; backtracking keeps one path and copies it at every leaf.**
+
 - ***The One Template***
 	- Solves: "generate all / list every way" problems — walk the state tree and record the leaves
 	- Backtracking == DFS over a STATE TREE

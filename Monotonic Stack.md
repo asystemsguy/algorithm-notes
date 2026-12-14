@@ -1,5 +1,19 @@
 - Tier: core
 
+- ***What changed from Stack***
+	- The problem changed:
+		- a stack asks "what is still open?" — it stores state and hands it back later
+		- this asks "which earlier element does the new one beat?" — a relation, not a state
+		- every index wants exactly one answer, and a LATER element is what supplies it
+		- so answers are written out of order: index 4 may resolve index 1 first
+	- The solution changed:
+		- keep the LIFO, add one invariant: values stay sorted, bottom to top
+		- push stops meaning "open" → push means "still waiting for a bigger or smaller value"
+		- pop stops restoring → a pop IS the answer for the popped index
+		- Stack's saved frames (outer result, running min) are dropped → indices only
+		- no checkpoint and no undo → one pass, each index pushed once and popped at most once
+	- One-line delta: **you drop the save-and-restore frames for a sorted stack; a later element writes an earlier answer.**
+
 - ***The One Template***
 	- Every pattern in this note uses the same skeleton
 	- Only 3 things change:

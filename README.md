@@ -53,6 +53,7 @@ Concept sections around the blocks cover recognition triggers, gotchas, a quick-
 
 ## Reading
 
+- Each note opens with **What changed from <previous pattern>**: the problem delta, the solution delta, and one line naming the trade.
 - Plain Markdown; written for Obsidian, where fences fold with their parent bullets.
 - Traces are ASCII diagrams inside `text` fences — trees for branching state spaces, step logs for linear scans.
 - Code is pseudocode-adjacent (AlgoMonster style): it favors the shape of the algorithm over language boilerplate.

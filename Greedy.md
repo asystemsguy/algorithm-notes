@@ -1,5 +1,17 @@
 - Tier: advanced
 
+- ***What changed from Dynamic Programming Patterns***
+	- The problem changed:
+		- the choices stop interacting: what you take now leaves every later option just as good
+		- so the state collapses from a table dimension to one running number (`cur`, `reach`, `cur_end`)
+		- there are no subproblems left to memoize, and no memo key to write
+	- The solution changed:
+		- the DP table is replaced by a proof — the exchange argument
+		- swap the greedy choice into any optimal solution, show the result cannot get worse
+		- then one pass after an optional sort: O(n) or O(n log n) instead of O(n · states)
+		- DP stays the fallback the moment the exchange argument fails or one counterexample survives
+	- One-line delta: **DP explores every branch and pays memory; greedy commits to one branch and pays with a proof.**
+
 - ***The One Idea***
 	- At each step, take the locally best choice — and NEVER revisit it
 		- no take-backs, no re-planning, usually a single pass

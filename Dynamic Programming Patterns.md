@@ -1,5 +1,18 @@
 - Tier: core
 
+- ***What changed from Backtracking***
+	- The problem changed:
+		- the ask flips from "list every valid answer" to one number: how many, cheapest, longest (LC 70, LC 322)
+		- the same decisions keep recurring → the tree has overlapping subtrees, not disjoint leaves
+		- a state is now the parameters that reach it, `(i, cap)` or `(mask, last)`, not the path taken
+		- no collector is needed: one value per state, so no `path[:]` copies
+	- The solution changed:
+		- drop the undo — a DP state is read, never mutated, so there is nothing to restore on the way out
+		- drop the leaf append: each state RETURNS its value to the caller instead of recording a path
+		- add a memo keyed by the full state → a repeat becomes a dict hit instead of a whole subtree (LC 329)
+		- flatten that memo into a table read in dependency order, small states first (LC 62, LC 322)
+	- One-line delta: **backtracking pays once per path; DP pays once per state, however many paths reach it.**
+
 - ***The One Template***
 	- Every DP problem is the same 3 moves:
 		- define the state → parameters that fully identify a subproblem

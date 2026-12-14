@@ -1,5 +1,18 @@
 - Tier: advanced
 
+- ***What changed from Binary Search***
+	- The problem changed:
+		- binary search keeps one half and discards the other, because only one half holds the answer
+		- now both halves hold part of the answer, so nothing is disposable
+		- brute force is O(n²) because every cross-half pair has to be examined
+		- the work must be charged once per element per level instead
+	- The solution changed:
+		- the `while left <= right` loop becomes two calls on `[lo, mid)` and `[mid, hi)`
+		- the `res` update becomes a `combine` that merges two solved halves in O(n)
+		- the log n comes from the recursion depth, not from halving the search space
+		- a base case answers one element directly instead of the loop exiting empty
+	- One-line delta: **binary search drops one half to answer one question; divide and conquer solves both halves.**
+
 - ***The Idea***
 	- Solves: problems whose whole answer is built from two correct answers on half the input
 	- Split the input in half → solve each half the same way → combine the two answers

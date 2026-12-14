@@ -1,5 +1,18 @@
 - Tier: core
 
+- ***What changed from Sliding Window***
+	- The problem changed:
+		- still a contiguous range, but now values may be negative
+		- a window is only safe when extending helps and shrinking hurts
+		- one negative breaks that: adding can lower the sum, removing can raise it
+		- so "shrink while too big" is no longer a valid move
+	- The solution changed:
+		- no window and no left/right pointers — one pass writes cumulative totals
+		- a range stops being a moving state and becomes `pre[j + 1] - pre[i]`
+		- counting instead of summing → the prefix VALUES go into a hashmap
+		- cost moves from O(1) per step to O(n) build, O(1) per query
+	- One-line delta: **a window needs monotonicity; a prefix needs only an inverse.**
+
 - ***The One Template***
 	- Solves: many range-sum queries on a static array; subarray sums with negatives
 	- Mental model: `pre[i]` = the total of everything BEFORE index `i`

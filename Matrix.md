@@ -1,5 +1,17 @@
 - Tier: advanced
 
+- ***What changed from the dense nested loop***
+	- The problem changed:
+		- the triple loop visits every (i, p, j) cell whether or not anything survives
+		- on LC 311 most factors are zero, so most of that work multiplies nothing
+		- the input is sparse by construction — the sparsity is the whole premise
+	- The solution changed:
+		- first the zero test moves inward: `a[i][p] == 0` skips B's entire p-th row
+		- then the mask moves earlier still — A's rows become (col, value) pairs, built once
+		- the middle loop walks those stored pairs, so cost tracks nnz(A), not k
+		- the dense triple stays as the reference; only the inner iteration shrinks
+	- One-line delta: **a dense loop pays for every cell; a sparse pass pays only for the surviving factors.**
+
 - Matrix problems reduce to row and column scans plus index arithmetic.
 
 - ***Sparse Matrix Multiplication***

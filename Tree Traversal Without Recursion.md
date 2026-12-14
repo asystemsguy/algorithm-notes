@@ -1,5 +1,18 @@
 - Tier: advanced
 
+- ***What changed from Depth First Search***
+	- The problem changed:
+		- DFS already emits the right order; the recursion is the liability, not the logic
+		- a skewed tree of 10^5 nodes overflows the call stack
+		- the caller must pause mid-walk and resume: BST iterator, k-th smallest
+		- or stop early, before the whole tree has been walked
+	- The solution changed:
+		- the implicit call stack becomes an explicit list you push and pop yourself
+		- a frame is "the node plus where to return": `cur` says where to descend, the stack holds ancestors
+		- each order keeps its own discipline, so there is no universal loop
+		- the visit point moves to a pop, or to a second pop when the node is marked done
+	- One-line delta: **DFS gives the order; the explicit stack gives it back with depth and lifetime under your control.**
+
 - ***The One Idea***
 	- Solves: traversals that must not recurse — deep trees, early exit, pause and resume
 	- Recursion already IS a stack

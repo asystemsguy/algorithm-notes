@@ -1,5 +1,19 @@
 - Tier: core
 
+- ***What changed from the array loop***
+	- The problem changed:
+		- a loop walks one dimension until it runs out of indices; a tree splits into two at every node
+		- there is no length to count against — `node.left` and `node.right` decide when to stop
+		- the answer is not a running best; it is assembled from two sub-answers on the way back up
+		- every index is visited once by the loop; every node is visited once by a call, and the call is the visit
+	- The solution changed:
+		- `for i in range(n)` becomes `go(node)`, invoked per child instead of stepping `i`
+		- the loop's exit test becomes the base case, `node is None`, returning the empty answer
+		- no accumulator: the return value carries the answer, e.g. `1 + max(left, right)`
+		- context that must survive downward travels as an argument (`max_so_far`, `lo`, `hi`), not a global
+		- depth costs O(h) call frames; a 100k-deep chain needs the explicit-stack form
+	- One-line delta: **a loop advances a counter; recursion splits the input and combines two returns.**
+
 - ***The One Template***
 	- Every pattern in this note uses the same skeleton
 	- AlgoMonster's trick: think like a node

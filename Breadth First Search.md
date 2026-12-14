@@ -1,5 +1,19 @@
 - Tier: core
 
+- ***What changed from Depth First Search***
+	- The problem changed:
+		- same tree, but the question is about DEPTH now — which level, how shallow, which nodes share a row
+		- the answer is per level (one list per depth), not per subtree
+		- "nearest" and "fewest steps" want the FIRST hit, so finishing the deep branch is wasted work
+		- once graphs join in, the question becomes shortest path in an unweighted world
+	- The solution changed:
+		- the call stack and its frames are gone — recursion becomes a `while queue` loop
+		- order flips: pop from the LEFT, append children to the RIGHT, so FIFO replaces LIFO
+		- nothing is returned up and combined; answers are appended to `res` as nodes are popped
+		- `len(queue)` read once per round replaces the recursion boundary between levels
+		- early exit becomes possible: return at the first leaf, and deeper levels never run
+	- One-line delta: **DFS spends O(h) stack to finish one branch; BFS spends O(width) queue to finish one level.**
+
 - ***The One Template***
 	- BFS: visit every node of one level before starting the next
 	- Every pattern in this note uses the same skeleton

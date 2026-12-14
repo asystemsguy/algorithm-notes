@@ -1,5 +1,19 @@
 - Tier: core
 
+- ***What changed from Breadth First Search and Depth First Search***
+	- The problem changed:
+		- a tree guarantees one path between two nodes; a graph may loop and may come in disconnected pieces
+		- children are not stored on the node — edges come from an adjacency list, grid offsets, or `neighbors(state)`
+		- the answer is often a distance, a component count, or a linear ORDER, not a subtree property
+		- directed edges can make the request impossible, so a cycle is a verdict, not just a detour
+	- The solution changed:
+		- recursion and the queue both survive, but a `visited` set joins them — marked at ENQUEUE, never at dequeue
+		- `node.left` / `node.right` become `adj[node]`, or a `get_neighbors` function that is never built upfront
+		- one launch per connected piece: the number of launches IS the number of components
+		- a distance map (`dist[nxt] = dist[node] + 1`) takes over from depth returning up the tree
+		- topo sort reseeds the queue with indegree-0 nodes; a min-heap replaces it when edges carry weights
+	- One-line delta: **a tree traversal can forget where it has been; on a graph that memory is the price of termination.**
+
 - ***The One Template***
 	- Every pattern in this note uses the same skeleton
 	- Vocabulary:

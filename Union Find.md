@@ -1,5 +1,19 @@
 - Tier: advanced
 
+- ***What changed from Graph***
+	- The problem changed:
+		- a graph question is one-shot: walk it once and report a path, an order, a distance
+		- here edges keep arriving and the SAME question is asked again after each batch
+		- the question never needs the path — only "same group?", "how many groups?", "how big?"
+		- re-running DFS/BFS per query re-explores edges that never changed
+	- The solution changed:
+		- drop the adjacency list, the `visited` set and the queue — there is no traversal at all
+		- keep one flat array: `parent[i]`, and the root of a tree IS the group
+		- two operations replace the walk: `find` climbs to a root, `union` links two roots
+		- the query collapses to an equality → `find(x) == find(y)`
+		- an arriving edge is one union, not a new traversal → compression plus rank keep it near O(1)
+	- One-line delta: **you swap the edge list for one parent array — queries drop to near O(1), and paths and distances vanish.**
+
 - ***The One Template***
 	- Every pattern in this note uses the same skeleton
 	- A group = a tree of nodes, stored in one flat array

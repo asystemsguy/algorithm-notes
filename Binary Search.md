@@ -1,5 +1,18 @@
 - Tier: core
 
+- ***What changed from linear scan***
+	- The problem changed:
+		- a sorted array no longer has to be read one element at a time
+		- the question becomes "where does the test flip" — one boundary index, not a visited set
+		- the answer may live in a value RANGE, not in the array at all
+		- one scan per query is too slow once the array is large or queried repeatedly
+	- The solution changed:
+		- dropped: the sequential walk, and every element touched along the way
+		- added: a probe at `mid` plus a halving rule — one comparison discards the side that cannot hold the answer
+		- added: `res` and a move direction (save on TRUE, `±1` on FALSE) so first, last, and answer-space share one template
+		- kept: O(1) extra space — the state is `left`, `right`, and one saved candidate
+	- One-line delta: **a linear scan answers for any array; binary search trades that guarantee for one halving test.**
+
 - ***The One Template***
 	- Solves: the first (or last) index where a monotone test flips — F F F T T T
 	- Every pattern in this note uses the same skeleton

@@ -1,5 +1,18 @@
 - Tier: advanced
 
+- ***What changed from a hashmap alone***
+	- The problem changed:
+		- the question is no longer "what is the value", it is "which entry leaves next"
+		- a hashmap answers lookup in O(1) but keeps no order, so it cannot name that entry
+		- the policy is named in the prompt: least recently used, least frequent, oldest
+		- every operation must stay O(1), so no sort and no scan to find the victim
+	- The solution changed:
+		- one structure becomes two: the map for address, a list or bucket for order
+		- the map stores the NODE, not the value, so both sides edit the same object
+		- a read or a write now does pointer surgery AND a dict update in the same step
+		- sentinels at both ends remove the empty-list and single-node cases
+	- One-line delta: **the map gives the O(1) address, the list gives the order, and one key lives in both.**
+
 - ***Data Structure Design***
 	- Solves: `get` / `put` / `insert` at a target cost by pairing two structures
 	- No single structure covers every operation at O(1):

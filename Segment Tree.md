@@ -1,5 +1,18 @@
 - Tier: advanced
 
+- ***What changed from Prefix Sums***
+	- The problem changed:
+		- prefix sums assume the array never moves; one write invalidates every prefix after it
+		- the operations now interleave range queries with point writes, in any order
+		- a rebuild per write costs O(n), so n operations turn into O(n²)
+		- the read must stop being free without the write turning into a rebuild
+	- The solution changed:
+		- one flat prefix array becomes a binary tree of cached intervals
+		- subtract two prefixes becomes descend and stop at a fully covered node
+		- recompute the tail becomes repair one root-to-leaf path
+		- cost moves from O(1) query + O(n) write to O(log n) for both
+	- One-line delta: **prefix sums buy O(1) reads by freezing the array; the tree buys the writes back at O(log n).**
+
 - ***Segment Tree***
 	- Solves: range queries plus point updates on one mutable array, both O(log n)
 	- A binary tree of cached intervals:

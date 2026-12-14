@@ -1,5 +1,18 @@
 - Tier: advanced
 
+- ***What changed from Intervals***
+	- The problem changed:
+		- intervals answer a yes/no about one pair; sorting that one list is enough
+		- now many objects stay open at once and the question is "how many / how much at once"
+		- the answer is a running total along a coordinate, not a verdict per pair
+		- so one sorted list of intervals can no longer answer it
+	- The solution changed:
+		- every interval becomes two events: `+1` at the start, `-1` at the end
+		- the sort key moves from the interval start to the event coordinate
+		- a live state replaces the pairwise comparison: a counter, a heap, or a y-interval list
+		- each strip `[prev, x)` is measured with the old state, then the delta is applied
+	- One-line delta: **intervals compare a pair; the sweep turns each edge into an event and asks the state what is live.**
+
 - ***The Idea***
 	- Solves: problems that ask "how much / how many at once" over intervals or rectangles
 	- Turns a 2D problem into a series of 1D events along one axis
